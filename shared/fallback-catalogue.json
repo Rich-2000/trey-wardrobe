@@ -1,0 +1,2353 @@
+[
+  {
+    "name": "Bone Straight Lace Frontal Wig",
+    "description": "Sleek, bone-straight frontal wig with a natural middle part and a glossy, swingy finish from root to tip.",
+    "price": 2800,
+    "compare_at_price": 3200,
+    "category": "wigs",
+    "gender": "women",
+    "garment_type": "accessory",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Natural black",
+        "hex": "#141210"
+      }
+    ],
+    "stock": {
+      "20": 4,
+      "24": 5,
+      "28": 3,
+      "30": 2
+    },
+    "images": [
+      "/products/bone-straight-lace-frontal-wig.webp"
+    ],
+    "tags": [
+      "wig",
+      "straight",
+      "frontal",
+      "lace"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "bone-straight-lace-frontal-wig"
+  },
+  {
+    "name": "Body Wave Lace Frontal Wig",
+    "description": "Soft, bouncy body waves with a clean middle part. Glam enough for events, easy enough for every day.",
+    "price": 2400,
+    "compare_at_price": null,
+    "category": "wigs",
+    "gender": "women",
+    "garment_type": "accessory",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Natural black",
+        "hex": "#141210"
+      }
+    ],
+    "stock": {
+      "18": 4,
+      "22": 5,
+      "26": 3
+    },
+    "images": [
+      "/products/body-wave-lace-frontal-wig.webp"
+    ],
+    "tags": [
+      "wig",
+      "body wave",
+      "frontal",
+      "lace"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "body-wave-lace-frontal-wig"
+  },
+  {
+    "name": "Long Body Wave Lace Wig",
+    "description": "Extra-long, voluminous body waves with a side part and face-framing layers for a full, glamorous look.",
+    "price": 3200,
+    "compare_at_price": 3600,
+    "category": "wigs",
+    "gender": "women",
+    "garment_type": "accessory",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Off black",
+        "hex": "#1d1b1f"
+      }
+    ],
+    "stock": {
+      "26": 3,
+      "30": 3,
+      "34": 2
+    },
+    "images": [
+      "/products/long-body-wave-hd-lace-wig.webp"
+    ],
+    "tags": [
+      "wig",
+      "body wave",
+      "long",
+      "lace"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "long-body-wave-hd-lace-wig"
+  },
+  {
+    "name": "Ombré Brown Bob Lace Wig",
+    "description": "A blunt, shoulder-length bob that melts from dark roots into warm brown ends. Polished, low-maintenance and ready to wear.",
+    "price": 1500,
+    "compare_at_price": null,
+    "category": "wigs",
+    "gender": "women",
+    "garment_type": "accessory",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Ombré brown",
+        "hex": "#7a4a26"
+      }
+    ],
+    "stock": {
+      "10": 5,
+      "12": 6,
+      "14": 4
+    },
+    "images": [
+      "/products/ombre-brown-bob-lace-wig.webp"
+    ],
+    "tags": [
+      "wig",
+      "bob",
+      "ombre",
+      "straight",
+      "lace"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": false,
+    "slug": "ombre-brown-bob-lace-wig"
+  },
+  {
+    "name": "Deep Wave Wig with Side Braid",
+    "description": "Defined deep waves finished with a sleek side part and a feed-in braid along the hairline.",
+    "price": 2600,
+    "compare_at_price": null,
+    "category": "wigs",
+    "gender": "women",
+    "garment_type": "accessory",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Natural black",
+        "hex": "#141210"
+      }
+    ],
+    "stock": {
+      "20": 3,
+      "24": 4,
+      "28": 2
+    },
+    "images": [
+      "/products/deep-wave-wig-with-side-braid.webp"
+    ],
+    "tags": [
+      "wig",
+      "deep wave",
+      "curly",
+      "braid"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "deep-wave-wig-with-side-braid"
+  },
+  {
+    "name": "Honey Brown Boho Braided Wig",
+    "description": "Fine knotless braids with loose curly strands throughout, in a warm honey-brown blend. Protective styling without the hours in the chair.",
+    "price": 1900,
+    "compare_at_price": null,
+    "category": "wigs",
+    "gender": "women",
+    "garment_type": "accessory",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Honey brown",
+        "hex": "#8a5a2b"
+      }
+    ],
+    "stock": {
+      "24": 3,
+      "28": 3,
+      "32": 2
+    },
+    "images": [
+      "/products/honey-brown-boho-braided-wig.webp"
+    ],
+    "tags": [
+      "wig",
+      "braided",
+      "boho",
+      "knotless",
+      "curly"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "honey-brown-boho-braided-wig"
+  },
+  {
+    "name": "Micro Twist Braided Lace Wig",
+    "description": "Fine micro-twist braids on a lace front with a natural side part. Light, neat and protective: wear it down or style it into a bun or ponytail.",
+    "price": 1700,
+    "compare_at_price": null,
+    "category": "wigs",
+    "gender": "women",
+    "garment_type": "accessory",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Natural black",
+        "hex": "#141210"
+      }
+    ],
+    "stock": {
+      "16": 3,
+      "20": 4,
+      "24": 2
+    },
+    "images": [
+      "/products/micro-twist-braided-lace-wig.webp"
+    ],
+    "tags": [
+      "wig",
+      "braided",
+      "twist",
+      "micro twist",
+      "lace"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "micro-twist-braided-lace-wig"
+  },
+  {
+    "name": "Frontal Wig Installation",
+    "description": "Professional lace frontal install: lace tinted and melted to your skin tone, plucked hairline, baby hair laid and styled to finish. Bring your own wig or buy one from us.",
+    "price": 350,
+    "compare_at_price": null,
+    "category": "installations",
+    "gender": "women",
+    "garment_type": "accessory",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Service",
+        "hex": "#ff5a1f"
+      }
+    ],
+    "stock": {
+      "STANDARD": 20
+    },
+    "images": [
+      "/products/frontal-wig-installation.webp"
+    ],
+    "tags": [
+      "installation",
+      "install",
+      "frontal",
+      "service"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "frontal-wig-installation"
+  },
+  {
+    "name": "Half-Up Ponytail Install",
+    "description": "Frontal install finished in a sleek half-up, half-down ponytail with swoop edges and bouncy curls.",
+    "price": 450,
+    "compare_at_price": null,
+    "category": "installations",
+    "gender": "women",
+    "garment_type": "accessory",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Service",
+        "hex": "#ff5a1f"
+      }
+    ],
+    "stock": {
+      "STANDARD": 20
+    },
+    "images": [
+      "/products/half-up-ponytail-wig-installation.webp"
+    ],
+    "tags": [
+      "installation",
+      "install",
+      "ponytail",
+      "styling",
+      "service"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "half-up-ponytail-wig-installation"
+  },
+  {
+    "name": "Cornrow Updo with Curly Puff",
+    "description": "Neat chevron cornrows swept up into a full, curly puff. A protective style that lasts for weeks.",
+    "price": 400,
+    "compare_at_price": null,
+    "category": "installations",
+    "gender": "women",
+    "garment_type": "accessory",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Service",
+        "hex": "#ff5a1f"
+      }
+    ],
+    "stock": {
+      "STANDARD": 20
+    },
+    "images": [
+      "/products/cornrow-curly-puff-updo.webp"
+    ],
+    "tags": [
+      "installation",
+      "braids",
+      "cornrows",
+      "updo",
+      "styling",
+      "service"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "cornrow-curly-puff-updo"
+  },
+  {
+    "name": "Greek Key Border Kaftan Dress",
+    "description": "Relaxed V-neck kaftan with elbow sleeves and a bold Greek key border at the hem. Flowing, airy and effortlessly elegant.",
+    "price": 420,
+    "compare_at_price": 480,
+    "category": "dresses",
+    "gender": "women",
+    "garment_type": "dress",
+    "fit": "oversized",
+    "colors": [
+      {
+        "name": "Black/Beige",
+        "hex": "#141414"
+      }
+    ],
+    "stock": {
+      "XS": 6,
+      "S": 9,
+      "M": 12,
+      "L": 6,
+      "XL": 9,
+      "XXL": 2
+    },
+    "images": [
+      "/products/greek-key-border-kaftan-dress.webp"
+    ],
+    "tags": [
+      "kaftan",
+      "maxi",
+      "bestseller"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "greek-key-border-kaftan-dress"
+  },
+  {
+    "name": "One-Shoulder Ruched Slit Maxi",
+    "description": "Sculpting one-shoulder maxi with side ruching, a gold buckle accent and a daring thigh-high slit. Made for evenings out.",
+    "price": 480,
+    "compare_at_price": null,
+    "category": "dresses",
+    "gender": "women",
+    "garment_type": "dress",
+    "fit": "slim",
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#111111"
+      }
+    ],
+    "stock": {
+      "XS": 0,
+      "S": 9,
+      "M": 12,
+      "L": 6,
+      "XL": 9,
+      "XXL": 12
+    },
+    "images": [
+      "/products/one-shoulder-ruched-slit-maxi.webp"
+    ],
+    "tags": [
+      "evening",
+      "maxi"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "one-shoulder-ruched-slit-maxi"
+  },
+  {
+    "name": "Tweed Print Bodycon Dress",
+    "description": "Cap-sleeve bodycon midi in a black and white tweed-effect print with a draped wrap hem.",
+    "price": 360,
+    "compare_at_price": 420,
+    "category": "dresses",
+    "gender": "women",
+    "garment_type": "dress",
+    "fit": "slim",
+    "colors": [
+      {
+        "name": "Black/White",
+        "hex": "#1c1c1c"
+      }
+    ],
+    "stock": {
+      "XS": 6,
+      "S": 9,
+      "M": 12,
+      "L": 6,
+      "XL": 9,
+      "XXL": 12
+    },
+    "images": [
+      "/products/tweed-print-bodycon-dress.webp"
+    ],
+    "tags": [
+      "bodycon",
+      "office"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "tweed-print-bodycon-dress"
+  },
+  {
+    "name": "Off-Shoulder Ruffle Midi Dress",
+    "description": "Off-shoulder midi with a ruffled flounce neckline, smocked waist and a full, swishy skirt. Perfect for holidays and brunch.",
+    "price": 390,
+    "compare_at_price": null,
+    "category": "dresses",
+    "gender": "women",
+    "garment_type": "dress",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#121212"
+      }
+    ],
+    "stock": {
+      "XS": 6,
+      "S": 9,
+      "M": 12,
+      "L": 6,
+      "XL": 9,
+      "XXL": 2
+    },
+    "images": [
+      "/products/off-shoulder-ruffle-midi-dress.webp"
+    ],
+    "tags": [
+      "holiday",
+      "midi"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "off-shoulder-ruffle-midi-dress"
+  },
+  {
+    "name": "Draped Off-Shoulder Mermaid Gown",
+    "description": "Long-sleeve off-shoulder gown with a draped front knot and a fishtail hem in rich chocolate jersey.",
+    "price": 560,
+    "compare_at_price": 640,
+    "category": "dresses",
+    "gender": "women",
+    "garment_type": "dress",
+    "fit": "slim",
+    "colors": [
+      {
+        "name": "Chocolate",
+        "hex": "#4a2a1d"
+      }
+    ],
+    "stock": {
+      "XS": 6,
+      "S": 9,
+      "M": 12,
+      "L": 6,
+      "XL": 9,
+      "XXL": 12
+    },
+    "images": [
+      "/products/draped-off-shoulder-mermaid-gown.webp"
+    ],
+    "tags": [
+      "occasion",
+      "gown"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "draped-off-shoulder-mermaid-gown"
+  },
+  {
+    "name": "Satin Cowl Neck Mermaid Gown",
+    "description": "Liquid satin mermaid gown with a lace-trimmed cowl neckline, ruched bodice and a sweeping train.",
+    "price": 650,
+    "compare_at_price": null,
+    "category": "dresses",
+    "gender": "women",
+    "garment_type": "dress",
+    "fit": "slim",
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#0f0f10"
+      }
+    ],
+    "stock": {
+      "XS": 0,
+      "S": 9,
+      "M": 12,
+      "L": 6,
+      "XL": 9,
+      "XXL": 12
+    },
+    "images": [
+      "/products/satin-cowl-neck-mermaid-gown.webp"
+    ],
+    "tags": [
+      "occasion",
+      "satin",
+      "gown"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "satin-cowl-neck-mermaid-gown"
+  },
+  {
+    "name": "Leaf Print Colour-Block Midi",
+    "description": "Short-sleeve bodycon midi with a black and ivory leaf print panel and an asymmetric slit hem.",
+    "price": 340,
+    "compare_at_price": 390,
+    "category": "dresses",
+    "gender": "women",
+    "garment_type": "dress",
+    "fit": "slim",
+    "colors": [
+      {
+        "name": "Black/Ivory",
+        "hex": "#151515"
+      }
+    ],
+    "stock": {
+      "XS": 6,
+      "S": 9,
+      "M": 12,
+      "L": 6,
+      "XL": 9,
+      "XXL": 2
+    },
+    "images": [
+      "/products/leaf-print-colour-block-midi.webp"
+    ],
+    "tags": [
+      "print",
+      "office"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "leaf-print-colour-block-midi"
+  },
+  {
+    "name": "Crochet Waist Tank Maxi Dress",
+    "description": "Scoop-neck tank maxi with a colourful granny-square crochet waistband and a flowing pleated skirt.",
+    "price": 330,
+    "compare_at_price": null,
+    "category": "dresses",
+    "gender": "women",
+    "garment_type": "dress",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#141414"
+      }
+    ],
+    "stock": {
+      "XS": 6,
+      "S": 9,
+      "M": 12,
+      "L": 6,
+      "XL": 9,
+      "XXL": 12
+    },
+    "images": [
+      "/products/crochet-waist-tank-maxi-dress.webp"
+    ],
+    "tags": [
+      "maxi",
+      "summer"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "crochet-waist-tank-maxi-dress"
+  },
+  {
+    "name": "Tiered Tulle Off-Shoulder Gown",
+    "description": "Statement gown with a ruched off-shoulder bodice and cascading tiers of sheer tulle.",
+    "price": 720,
+    "compare_at_price": 820,
+    "category": "dresses",
+    "gender": "women",
+    "garment_type": "dress",
+    "fit": "slim",
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#0e0e0e"
+      }
+    ],
+    "stock": {
+      "XS": 6,
+      "S": 9,
+      "M": 12,
+      "L": 6,
+      "XL": 9,
+      "XXL": 12
+    },
+    "images": [
+      "/products/tiered-tulle-off-shoulder-gown.webp"
+    ],
+    "tags": [
+      "occasion",
+      "tulle",
+      "gown"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "tiered-tulle-off-shoulder-gown"
+  },
+  {
+    "name": "One-Shoulder Textured Maxi",
+    "description": "Asymmetric one-shoulder maxi in a textured stretch knit that hugs every curve.",
+    "price": 380,
+    "compare_at_price": null,
+    "category": "dresses",
+    "gender": "women",
+    "garment_type": "dress",
+    "fit": "slim",
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#121212"
+      }
+    ],
+    "stock": {
+      "XS": 0,
+      "S": 9,
+      "M": 12,
+      "L": 6,
+      "XL": 9,
+      "XXL": 2
+    },
+    "images": [
+      "/products/one-shoulder-textured-maxi.webp"
+    ],
+    "tags": [
+      "bodycon",
+      "maxi"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "one-shoulder-textured-maxi"
+  },
+  {
+    "name": "Sequin Fringe Mini Dress",
+    "description": "Sparkling sequin mini with a plunging mesh insert, spaghetti straps and swinging fringe. Party ready.",
+    "price": 450,
+    "compare_at_price": 520,
+    "category": "dresses",
+    "gender": "women",
+    "garment_type": "dress",
+    "fit": "slim",
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#101010"
+      }
+    ],
+    "stock": {
+      "XS": 6,
+      "S": 9,
+      "M": 12,
+      "L": 6,
+      "XL": 9,
+      "XXL": 12
+    },
+    "images": [
+      "/products/sequin-fringe-mini-dress.webp"
+    ],
+    "tags": [
+      "party",
+      "sequin"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "sequin-fringe-mini-dress"
+  },
+  {
+    "name": "Floral Mesh Sleeve Wrap Dress",
+    "description": "Ribbed wrap bodycon dress with sheer mesh sleeves decorated with 3D flowers.",
+    "price": 420,
+    "compare_at_price": null,
+    "category": "dresses",
+    "gender": "women",
+    "garment_type": "dress",
+    "fit": "slim",
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#121212"
+      }
+    ],
+    "stock": {
+      "XS": 6,
+      "S": 9,
+      "M": 12,
+      "L": 6,
+      "XL": 9,
+      "XXL": 12
+    },
+    "images": [
+      "/products/floral-mesh-sleeve-wrap-dress.webp"
+    ],
+    "tags": [
+      "occasion",
+      "wrap"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "floral-mesh-sleeve-wrap-dress"
+  },
+  {
+    "name": "Rhinestone Bow Strapless Maxi",
+    "description": "Strapless column maxi crowned with a rhinestone-studded bow bodice. Glamour with minimal effort.",
+    "price": 690,
+    "compare_at_price": null,
+    "category": "dresses",
+    "gender": "women",
+    "garment_type": "dress",
+    "fit": "slim",
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#0f0f0f"
+      }
+    ],
+    "stock": {
+      "XS": 6,
+      "S": 9,
+      "M": 12,
+      "L": 6,
+      "XL": 9,
+      "XXL": 2
+    },
+    "images": [
+      "/products/rhinestone-bow-strapless-maxi.webp"
+    ],
+    "tags": [
+      "occasion",
+      "rhinestone"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "rhinestone-bow-strapless-maxi"
+  },
+  {
+    "name": "Abstract Print Kaftan Maxi",
+    "description": "Loose kaftan maxi in a red and black abstract print with a keyhole V-neck and batwing sleeves.",
+    "price": 350,
+    "compare_at_price": null,
+    "category": "dresses",
+    "gender": "women",
+    "garment_type": "dress",
+    "fit": "oversized",
+    "colors": [
+      {
+        "name": "Red/Black",
+        "hex": "#8e1c24"
+      }
+    ],
+    "stock": {
+      "XS": 0,
+      "S": 9,
+      "M": 12,
+      "L": 6,
+      "XL": 9,
+      "XXL": 12
+    },
+    "images": [
+      "/products/abstract-print-kaftan-maxi.webp"
+    ],
+    "tags": [
+      "kaftan",
+      "print"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "abstract-print-kaftan-maxi"
+  },
+  {
+    "name": "Fitted White Top",
+    "description": "Soft stretch-cotton top with a sculpted fit and a modern neckline. A wardrobe staple.",
+    "price": 145,
+    "compare_at_price": null,
+    "category": "tops",
+    "gender": "women",
+    "garment_type": "tshirt",
+    "fit": "slim",
+    "colors": [
+      {
+        "name": "White",
+        "hex": "#f7f6f2"
+      },
+      {
+        "name": "Black",
+        "hex": "#141414"
+      }
+    ],
+    "stock": {
+      "XS": 8,
+      "S": 11,
+      "M": 14,
+      "L": 8,
+      "XL": 5
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1641339485780-b2d2c20ad9e5?auto=format&fit=crop&w=1000&q=75"
+    ],
+    "tags": [
+      "essentials"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "fitted-white-top"
+  },
+  {
+    "name": "Pleated Midi Skirt",
+    "description": "Fluid pleated midi skirt with a comfortable elastic waist. Pairs perfectly with a fitted top.",
+    "price": 230,
+    "compare_at_price": 280,
+    "category": "skirts",
+    "gender": "women",
+    "garment_type": "skirt",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "White",
+        "hex": "#f2f0ea"
+      },
+      {
+        "name": "Black",
+        "hex": "#121212"
+      }
+    ],
+    "stock": {
+      "XS": 8,
+      "S": 11,
+      "M": 14,
+      "L": 8,
+      "XL": 3
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1612690207805-a3c172ea6e8c?auto=format&fit=crop&w=1000&q=75"
+    ],
+    "tags": [
+      "pleats"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "pleated-midi-skirt"
+  },
+  {
+    "name": "High-Rise Straight Jeans",
+    "description": "Rigid denim in a high-rise straight leg with a mid-blue wash. Gets better with every wear.",
+    "price": 360,
+    "compare_at_price": null,
+    "category": "jeans",
+    "gender": "women",
+    "garment_type": "trousers",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Mid Blue",
+        "hex": "#5d7fa8"
+      }
+    ],
+    "stock": {
+      "26": 8,
+      "28": 11,
+      "30": 14,
+      "32": 8,
+      "34": 5
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1453088321906-f9d31982094c?auto=format&fit=crop&w=1000&q=75"
+    ],
+    "tags": [
+      "denim",
+      "bestseller"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "high-rise-straight-jeans"
+  },
+  {
+    "name": "Denim Shorts & Crop Set",
+    "description": "Summer two-piece: frayed denim shorts and a ribbed crop top.",
+    "price": 260,
+    "compare_at_price": 320,
+    "category": "sets",
+    "gender": "women",
+    "garment_type": "shorts",
+    "fit": "slim",
+    "colors": [
+      {
+        "name": "Denim",
+        "hex": "#6f8fb8"
+      }
+    ],
+    "stock": {
+      "XS": 8,
+      "S": 11,
+      "M": 14,
+      "L": 8,
+      "XL": 3
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1635451321428-bf1191253150?auto=format&fit=crop&w=1000&q=75"
+    ],
+    "tags": [
+      "summer",
+      "set"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "denim-shorts-crop-set"
+  },
+  {
+    "name": "Cropped Leather Jacket",
+    "description": "Buttery faux-leather jacket with a cropped cut, zip front and silver hardware.",
+    "price": 620,
+    "compare_at_price": 720,
+    "category": "jackets",
+    "gender": "women",
+    "garment_type": "jacket",
+    "fit": "slim",
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#111111"
+      }
+    ],
+    "stock": {
+      "XS": 0,
+      "S": 11,
+      "M": 14,
+      "L": 8,
+      "XL": 5
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1626913854987-745042fefc31?auto=format&fit=crop&w=1000&q=75"
+    ],
+    "tags": [
+      "outerwear"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "cropped-leather-jacket"
+  },
+  {
+    "name": "Colour-Block Utility Jacket",
+    "description": "Navy and tan colour-block jacket with snap pockets and a relaxed fit.",
+    "price": 540,
+    "compare_at_price": null,
+    "category": "jackets",
+    "gender": "women",
+    "garment_type": "jacket",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Navy/Tan",
+        "hex": "#1f2a44"
+      }
+    ],
+    "stock": {
+      "XS": 8,
+      "S": 11,
+      "M": 14,
+      "L": 8,
+      "XL": 3
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1576828831022-ca41d3905fb7?auto=format&fit=crop&w=1000&q=75"
+    ],
+    "tags": [
+      "outerwear"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "colour-block-utility-jacket"
+  },
+  {
+    "name": "Crisp White Button-Up",
+    "description": "Tailored cotton poplin shirt with a sharp collar. Office to evening.",
+    "price": 280,
+    "compare_at_price": null,
+    "category": "shirts",
+    "gender": "men",
+    "garment_type": "shirt",
+    "fit": "slim",
+    "colors": [
+      {
+        "name": "White",
+        "hex": "#f7f7f5"
+      },
+      {
+        "name": "Sky",
+        "hex": "#9cc7e8"
+      }
+    ],
+    "stock": {
+      "XS": 8,
+      "S": 11,
+      "M": 14,
+      "L": 8,
+      "XL": 5
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1603252109612-24fa03d145c8?auto=format&fit=crop&w=1000&q=75"
+    ],
+    "tags": [
+      "office",
+      "cotton"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "crisp-white-button-up"
+  },
+  {
+    "name": "Red Oxford Shirt",
+    "description": "Heavy Oxford cotton in a bold red. Wear it buttoned or open over a tee.",
+    "price": 260,
+    "compare_at_price": 310,
+    "category": "shirts",
+    "gender": "men",
+    "garment_type": "shirt",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Red",
+        "hex": "#b3262e"
+      }
+    ],
+    "stock": {
+      "XS": 8,
+      "S": 11,
+      "M": 14,
+      "L": 8,
+      "XL": 3
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1602107536707-a4a8111d3151?auto=format&fit=crop&w=1000&q=75"
+    ],
+    "tags": [
+      "cotton"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "red-oxford-shirt"
+  },
+  {
+    "name": "Botanical Print Tee",
+    "description": "Relaxed cotton tee with an all-over botanical print.",
+    "price": 170,
+    "compare_at_price": null,
+    "category": "tshirts",
+    "gender": "men",
+    "garment_type": "tshirt",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Green Print",
+        "hex": "#2f5d46"
+      }
+    ],
+    "stock": {
+      "XS": 8,
+      "S": 11,
+      "M": 14,
+      "L": 8,
+      "XL": 5
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1587568738882-a572cf4fd080?auto=format&fit=crop&w=1000&q=75"
+    ],
+    "tags": [
+      "print",
+      "summer"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "botanical-print-tee"
+  },
+  {
+    "name": "Suede Trucker Jacket",
+    "description": "Soft suede-touch trucker jacket with chest pockets and a classic collar.",
+    "price": 590,
+    "compare_at_price": 690,
+    "category": "jackets",
+    "gender": "men",
+    "garment_type": "jacket",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Tan",
+        "hex": "#a8794f"
+      }
+    ],
+    "stock": {
+      "XS": 8,
+      "S": 11,
+      "M": 14,
+      "L": 8,
+      "XL": 3
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1619279681650-179e9ef3c22f?auto=format&fit=crop&w=1000&q=75"
+    ],
+    "tags": [
+      "outerwear"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "suede-trucker-jacket"
+  },
+  {
+    "name": "Essential Black Tee",
+    "description": "300gsm heavyweight cotton tee with a boxy, dropped-shoulder cut.",
+    "price": 150,
+    "compare_at_price": null,
+    "category": "tshirts",
+    "gender": "unisex",
+    "garment_type": "tshirt",
+    "fit": "oversized",
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#151515"
+      },
+      {
+        "name": "White",
+        "hex": "#f2f0ea"
+      }
+    ],
+    "stock": {
+      "XS": 8,
+      "S": 11,
+      "M": 14,
+      "L": 8,
+      "XL": 5
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1622519407650-3df9883f76a5?auto=format&fit=crop&w=1000&q=75"
+    ],
+    "tags": [
+      "essentials",
+      "bestseller"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "essential-black-tee"
+  },
+  {
+    "name": "Essential White Tee",
+    "description": "The everyday white tee — mid-weight cotton, clean neckline, holds its shape.",
+    "price": 140,
+    "compare_at_price": null,
+    "category": "tshirts",
+    "gender": "unisex",
+    "garment_type": "tshirt",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "White",
+        "hex": "#f5f5f2"
+      }
+    ],
+    "stock": {
+      "XS": 8,
+      "S": 11,
+      "M": 14,
+      "L": 8,
+      "XL": 3
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1564859228273-274232fdb516?auto=format&fit=crop&w=1000&q=75"
+    ],
+    "tags": [
+      "essentials"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "essential-white-tee"
+  },
+  {
+    "name": "Sand Fleece Hoodie",
+    "description": "Brushed-back fleece hoodie in sand with a double-lined hood and kangaroo pocket.",
+    "price": 340,
+    "compare_at_price": null,
+    "category": "hoodies",
+    "gender": "unisex",
+    "garment_type": "hoodie",
+    "fit": "oversized",
+    "colors": [
+      {
+        "name": "Sand",
+        "hex": "#cbb89a"
+      },
+      {
+        "name": "Charcoal",
+        "hex": "#36393f"
+      }
+    ],
+    "stock": {
+      "XS": 8,
+      "S": 11,
+      "M": 14,
+      "L": 8,
+      "XL": 5
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1622131527801-78b144aa7f2c?auto=format&fit=crop&w=1000&q=75"
+    ],
+    "tags": [
+      "streetwear",
+      "fleece"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "sand-fleece-hoodie"
+  },
+  {
+    "name": "Cloud White Hoodie",
+    "description": "Heavyweight white hoodie with a relaxed fit and ribbed cuffs.",
+    "price": 320,
+    "compare_at_price": 380,
+    "category": "hoodies",
+    "gender": "unisex",
+    "garment_type": "hoodie",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "White",
+        "hex": "#f4f3ef"
+      }
+    ],
+    "stock": {
+      "XS": 8,
+      "S": 11,
+      "M": 14,
+      "L": 8,
+      "XL": 3
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1622236297949-eb7f7aa3a3cc?auto=format&fit=crop&w=1000&q=75"
+    ],
+    "tags": [
+      "streetwear"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "cloud-white-hoodie"
+  },
+  {
+    "name": "Vintage Wash Baggy Jeans",
+    "description": "Relaxed baggy jeans in a faded vintage wash with panelled knees and a wide, puddling leg.",
+    "price": 320,
+    "compare_at_price": null,
+    "category": "jeans",
+    "gender": "unisex",
+    "garment_type": "trousers",
+    "fit": "oversized",
+    "colors": [
+      {
+        "name": "Vintage Blue",
+        "hex": "#5f7894"
+      }
+    ],
+    "stock": {
+      "26": 6,
+      "28": 9,
+      "30": 12,
+      "32": 6,
+      "34": 9,
+      "36": 2
+    },
+    "images": [
+      "/products/vintage-wash-baggy-jeans.webp"
+    ],
+    "tags": [
+      "denim",
+      "baggy",
+      "streetwear"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "vintage-wash-baggy-jeans"
+  },
+  {
+    "name": "Denim Jacquard Shirt & Shorts Set",
+    "description": "Matching two-piece in geometric jacquard denim: a boxy short-sleeve shirt and drawstring shorts.",
+    "price": 540,
+    "compare_at_price": 620,
+    "category": "sets",
+    "gender": "men",
+    "garment_type": "set",
+    "fit": "oversized",
+    "colors": [
+      {
+        "name": "Washed Blue",
+        "hex": "#7b9cc2"
+      }
+    ],
+    "stock": {
+      "XS": 6,
+      "S": 9,
+      "M": 12,
+      "L": 6,
+      "XL": 9,
+      "XXL": 12
+    },
+    "images": [
+      "/products/denim-jacquard-shirt-shorts-set.webp"
+    ],
+    "tags": [
+      "denim",
+      "set",
+      "summer"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "denim-jacquard-shirt-shorts-set"
+  },
+  {
+    "name": "Distressed Denim Trucker Jacket",
+    "description": "Classic trucker jacket in mid-blue denim with distressed rips, chest flap pockets and metal buttons.",
+    "price": 380,
+    "compare_at_price": null,
+    "category": "jackets",
+    "gender": "men",
+    "garment_type": "jacket",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Mid Blue",
+        "hex": "#6a8fc4"
+      }
+    ],
+    "stock": {
+      "XS": 6,
+      "S": 9,
+      "M": 12,
+      "L": 6,
+      "XL": 9,
+      "XXL": 12
+    },
+    "images": [
+      "/products/distressed-denim-trucker-jacket.webp"
+    ],
+    "tags": [
+      "denim",
+      "outerwear"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "distressed-denim-trucker-jacket"
+  },
+  {
+    "name": "Black Whisker Wash Straight Jeans",
+    "description": "Straight-leg jeans in black denim with a worn whisker wash through the thighs.",
+    "price": 290,
+    "compare_at_price": 340,
+    "category": "jeans",
+    "gender": "men",
+    "garment_type": "trousers",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Washed Black",
+        "hex": "#2a2c30"
+      }
+    ],
+    "stock": {
+      "26": 6,
+      "28": 9,
+      "30": 12,
+      "32": 6,
+      "34": 9,
+      "36": 2
+    },
+    "images": [
+      "/products/black-whisker-wash-straight-jeans.webp"
+    ],
+    "tags": [
+      "denim"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "black-whisker-wash-straight-jeans"
+  },
+  {
+    "name": "Light Wash Wide-Leg Jeans",
+    "description": "Soft light-wash denim in a relaxed wide leg that sits easily on the hips.",
+    "price": 310,
+    "compare_at_price": null,
+    "category": "jeans",
+    "gender": "unisex",
+    "garment_type": "trousers",
+    "fit": "oversized",
+    "colors": [
+      {
+        "name": "Light Blue",
+        "hex": "#9db7d4"
+      }
+    ],
+    "stock": {
+      "26": 6,
+      "28": 9,
+      "30": 12,
+      "32": 6,
+      "34": 9,
+      "36": 12
+    },
+    "images": [
+      "/products/light-wash-wide-leg-jeans.webp"
+    ],
+    "tags": [
+      "denim",
+      "bestseller"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "light-wash-wide-leg-jeans"
+  },
+  {
+    "name": "Women's Cargo Pocket Wide Jeans",
+    "description": "High-rise wide jeans in deep blue denim with button-tab cargo pockets and a stretch waistband.",
+    "price": 340,
+    "compare_at_price": null,
+    "category": "jeans",
+    "gender": "women",
+    "garment_type": "trousers",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Deep Blue",
+        "hex": "#2e4f86"
+      }
+    ],
+    "stock": {
+      "26": 6,
+      "28": 9,
+      "30": 12,
+      "32": 6,
+      "34": 9,
+      "36": 12
+    },
+    "images": [
+      "/products/womens-cargo-pocket-wide-jeans.webp"
+    ],
+    "tags": [
+      "denim",
+      "cargo"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "womens-cargo-pocket-wide-jeans"
+  },
+  {
+    "name": "Script Embroidered Black Jeans",
+    "description": "Loose black jeans with bold script embroidery on the back pocket and contrast stitching.",
+    "price": 360,
+    "compare_at_price": 420,
+    "category": "jeans",
+    "gender": "men",
+    "garment_type": "trousers",
+    "fit": "oversized",
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#1c1d20"
+      }
+    ],
+    "stock": {
+      "26": 6,
+      "28": 9,
+      "30": 12,
+      "32": 6,
+      "34": 9,
+      "36": 2
+    },
+    "images": [
+      "/products/script-embroidered-black-jeans.webp"
+    ],
+    "tags": [
+      "denim",
+      "streetwear"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "script-embroidered-black-jeans"
+  },
+  {
+    "name": "Classic Oversized Denim Jacket",
+    "description": "Oversized mid-wash denim jacket with a relaxed shoulder. Throw it over anything.",
+    "price": 390,
+    "compare_at_price": null,
+    "category": "jackets",
+    "gender": "women",
+    "garment_type": "jacket",
+    "fit": "oversized",
+    "colors": [
+      {
+        "name": "Mid Blue",
+        "hex": "#7a9ccb"
+      }
+    ],
+    "stock": {
+      "XS": 6,
+      "S": 9,
+      "M": 12,
+      "L": 6,
+      "XL": 9,
+      "XXL": 12
+    },
+    "images": [
+      "/products/classic-oversized-denim-jacket.webp"
+    ],
+    "tags": [
+      "denim",
+      "outerwear"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "classic-oversized-denim-jacket"
+  },
+  {
+    "name": "Dirty Wash Barrel Leg Jeans",
+    "description": "Low-slung barrel-leg jeans in a dark dirty wash with whiskered fading.",
+    "price": 350,
+    "compare_at_price": null,
+    "category": "jeans",
+    "gender": "women",
+    "garment_type": "trousers",
+    "fit": "oversized",
+    "colors": [
+      {
+        "name": "Dark Tint",
+        "hex": "#2f3a4a"
+      }
+    ],
+    "stock": {
+      "26": 6,
+      "28": 9,
+      "30": 12,
+      "32": 6,
+      "34": 9,
+      "36": 12
+    },
+    "images": [
+      "/products/dirty-wash-barrel-leg-jeans.webp"
+    ],
+    "tags": [
+      "denim",
+      "baggy"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "dirty-wash-barrel-leg-jeans"
+  },
+  {
+    "name": "Heavy Ripped Denim Jacket",
+    "description": "Light-wash denim jacket with heavy shredding across the chest and sleeves for a lived-in look.",
+    "price": 420,
+    "compare_at_price": 480,
+    "category": "jackets",
+    "gender": "men",
+    "garment_type": "jacket",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Light Blue",
+        "hex": "#8eaad0"
+      }
+    ],
+    "stock": {
+      "XS": 6,
+      "S": 9,
+      "M": 12,
+      "L": 6,
+      "XL": 9,
+      "XXL": 2
+    },
+    "images": [
+      "/products/heavy-ripped-denim-jacket.webp"
+    ],
+    "tags": [
+      "denim",
+      "distressed"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "heavy-ripped-denim-jacket"
+  },
+  {
+    "name": "Grey Ripped Baggy Jeans",
+    "description": "Acid-grey baggy jeans with ripped knees and a slouchy wide leg.",
+    "price": 330,
+    "compare_at_price": null,
+    "category": "jeans",
+    "gender": "women",
+    "garment_type": "trousers",
+    "fit": "oversized",
+    "colors": [
+      {
+        "name": "Acid Grey",
+        "hex": "#8b8f96"
+      }
+    ],
+    "stock": {
+      "26": 6,
+      "28": 9,
+      "30": 12,
+      "32": 6,
+      "34": 9,
+      "36": 12
+    },
+    "images": [
+      "/products/grey-ripped-baggy-jeans.webp"
+    ],
+    "tags": [
+      "denim",
+      "streetwear"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "grey-ripped-baggy-jeans"
+  },
+  {
+    "name": "Camel Wool-Blend Shacket",
+    "description": "Brushed wool-blend shirt jacket in camel with flap pockets and snap buttons.",
+    "price": 460,
+    "compare_at_price": null,
+    "category": "jackets",
+    "gender": "men",
+    "garment_type": "jacket",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Camel",
+        "hex": "#b8915e"
+      }
+    ],
+    "stock": {
+      "XS": 6,
+      "S": 9,
+      "M": 12,
+      "L": 6,
+      "XL": 9,
+      "XXL": 12
+    },
+    "images": [
+      "/products/camel-wool-blend-shacket.webp"
+    ],
+    "tags": [
+      "outerwear",
+      "wool"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "camel-wool-blend-shacket"
+  },
+  {
+    "name": "Grey Multi-Pocket Cargo Jeans",
+    "description": "Washed grey cargo jeans loaded with utility pockets and strap details.",
+    "price": 380,
+    "compare_at_price": 440,
+    "category": "jeans",
+    "gender": "men",
+    "garment_type": "trousers",
+    "fit": "oversized",
+    "colors": [
+      {
+        "name": "Washed Grey",
+        "hex": "#6d7076"
+      }
+    ],
+    "stock": {
+      "26": 6,
+      "28": 9,
+      "30": 12,
+      "32": 6,
+      "34": 9,
+      "36": 2
+    },
+    "images": [
+      "/products/grey-multi-pocket-cargo-jeans.webp"
+    ],
+    "tags": [
+      "denim",
+      "cargo"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "grey-multi-pocket-cargo-jeans"
+  },
+  {
+    "name": "Light Wash Cargo Wide Jeans",
+    "description": "High-rise light-wash wide jeans with button-tab cargo pockets.",
+    "price": 340,
+    "compare_at_price": null,
+    "category": "jeans",
+    "gender": "women",
+    "garment_type": "trousers",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Light Blue",
+        "hex": "#9fb9da"
+      }
+    ],
+    "stock": {
+      "26": 6,
+      "28": 9,
+      "30": 12,
+      "32": 6,
+      "34": 9,
+      "36": 12
+    },
+    "images": [
+      "/products/light-wash-cargo-wide-jeans.webp"
+    ],
+    "tags": [
+      "denim",
+      "cargo"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "light-wash-cargo-wide-jeans"
+  },
+  {
+    "name": "Gold Knot Flat Slides",
+    "description": "Soft black slides with a polished gold knot ornament and a cushioned footbed. Beach to brunch.",
+    "price": 180,
+    "compare_at_price": 220,
+    "category": "shoes",
+    "gender": "women",
+    "garment_type": "accessory",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#141414"
+      }
+    ],
+    "stock": {
+      "36": 5,
+      "37": 8,
+      "38": 11,
+      "39": 5,
+      "40": 8,
+      "41": 2
+    },
+    "images": [
+      "/products/gold-knot-flat-slides.webp"
+    ],
+    "tags": [
+      "sandals",
+      "slides"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "gold-knot-flat-slides"
+  },
+  {
+    "name": "Woven Square-Toe Block Mules",
+    "description": "Braided-strap mules on a low block heel with a square toe. Comfortable all-day height.",
+    "price": 210,
+    "compare_at_price": null,
+    "category": "shoes",
+    "gender": "women",
+    "garment_type": "accessory",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Caramel",
+        "hex": "#b8692e"
+      },
+      {
+        "name": "Black",
+        "hex": "#141414"
+      },
+      {
+        "name": "Beige",
+        "hex": "#e6d6c0"
+      },
+      {
+        "name": "Tan",
+        "hex": "#c08a4f"
+      }
+    ],
+    "stock": {
+      "36": 5,
+      "37": 8,
+      "38": 11,
+      "39": 5,
+      "40": 8,
+      "41": 11
+    },
+    "images": [
+      "/products/woven-square-toe-block-mules.webp"
+    ],
+    "tags": [
+      "sandals",
+      "mules",
+      "bestseller"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "woven-square-toe-block-mules"
+  },
+  {
+    "name": "Cross Strap Square-Toe Sandals",
+    "description": "Minimal flat sandals with slim criss-cross straps and a square toe.",
+    "price": 150,
+    "compare_at_price": null,
+    "category": "shoes",
+    "gender": "women",
+    "garment_type": "accessory",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#141414"
+      }
+    ],
+    "stock": {
+      "36": 5,
+      "37": 8,
+      "38": 11,
+      "39": 5,
+      "40": 8,
+      "41": 11
+    },
+    "images": [
+      "/products/cross-strap-square-toe-sandals.webp"
+    ],
+    "tags": [
+      "sandals",
+      "essentials"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "cross-strap-square-toe-sandals"
+  },
+  {
+    "name": "Double Buckle Espadrille Slides",
+    "description": "Two-strap slides with silver buckles on a jute-trim espadrille platform.",
+    "price": 230,
+    "compare_at_price": 270,
+    "category": "shoes",
+    "gender": "women",
+    "garment_type": "accessory",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Tan",
+        "hex": "#b0815c"
+      }
+    ],
+    "stock": {
+      "36": 5,
+      "37": 8,
+      "38": 11,
+      "39": 5,
+      "40": 8,
+      "41": 2
+    },
+    "images": [
+      "/products/double-buckle-espadrille-slides.webp"
+    ],
+    "tags": [
+      "sandals",
+      "espadrille"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "double-buckle-espadrille-slides"
+  },
+  {
+    "name": "Strappy Slingback Flat Sandals",
+    "description": "Square-toe flat sandals with crossed straps and an elastic slingback.",
+    "price": 140,
+    "compare_at_price": null,
+    "category": "shoes",
+    "gender": "women",
+    "garment_type": "accessory",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Blush Pink",
+        "hex": "#e9b7bf"
+      }
+    ],
+    "stock": {
+      "36": 5,
+      "37": 8,
+      "38": 11,
+      "39": 5,
+      "40": 8,
+      "41": 11
+    },
+    "images": [
+      "/products/strappy-slingback-flat-sandals.webp"
+    ],
+    "tags": [
+      "sandals",
+      "summer"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "strappy-slingback-flat-sandals"
+  },
+  {
+    "name": "Knotted Thong Flat Sandals",
+    "description": "Padded knotted strap on a soft cushioned sole. Easy summer staple.",
+    "price": 160,
+    "compare_at_price": null,
+    "category": "shoes",
+    "gender": "women",
+    "garment_type": "accessory",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Nude",
+        "hex": "#dcbf9e"
+      }
+    ],
+    "stock": {
+      "36": 5,
+      "37": 8,
+      "38": 11,
+      "39": 5,
+      "40": 8,
+      "41": 11
+    },
+    "images": [
+      "/products/knotted-thong-flat-sandals.webp"
+    ],
+    "tags": [
+      "sandals",
+      "flip-flops"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "knotted-thong-flat-sandals"
+  },
+  {
+    "name": "Knit Comfort Adjustable Slides",
+    "description": "Supportive knit-texture slides with an adjustable strap and contoured arch footbed.",
+    "price": 190,
+    "compare_at_price": null,
+    "category": "shoes",
+    "gender": "unisex",
+    "garment_type": "accessory",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Cream",
+        "hex": "#efe8dc"
+      }
+    ],
+    "stock": {
+      "36": 5,
+      "37": 8,
+      "38": 11,
+      "39": 5,
+      "40": 8,
+      "41": 2
+    },
+    "images": [
+      "/products/knit-comfort-adjustable-slides.webp"
+    ],
+    "tags": [
+      "sandals",
+      "comfort"
+    ],
+    "is_active": true,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "knit-comfort-adjustable-slides"
+  },
+  {
+    "name": "Rhinestone Ruffle Sleeve Midi Dress",
+    "description": "Black bodycon midi with dramatic ruffle sleeves, a keyhole neck and a sparkling rhinestone yoke.",
+    "price": 480,
+    "compare_at_price": 560,
+    "category": "dresses",
+    "gender": "women",
+    "garment_type": "dress",
+    "fit": "slim",
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#111111"
+      }
+    ],
+    "stock": {
+      "XS": 5,
+      "S": 8,
+      "M": 11,
+      "L": 5,
+      "XL": 8,
+      "XXL": 11
+    },
+    "images": [
+      "/products/rhinestone-ruffle-sleeve-midi-dress.webp"
+    ],
+    "tags": [
+      "occasion",
+      "rhinestone"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "rhinestone-ruffle-sleeve-midi-dress"
+  },
+  {
+    "name": "Pinafore Dress & Bow Blouse Set",
+    "description": "Double-breasted black pinafore mini over a puff-sleeve white blouse with a ribbon bow.",
+    "price": 420,
+    "compare_at_price": null,
+    "category": "sets",
+    "gender": "women",
+    "garment_type": "dress",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Black/White",
+        "hex": "#151515"
+      }
+    ],
+    "stock": {
+      "XS": 5,
+      "S": 8,
+      "M": 11,
+      "L": 5,
+      "XL": 8,
+      "XXL": 11
+    },
+    "images": [
+      "/products/pinafore-dress-and-bow-blouse-set.webp"
+    ],
+    "tags": [
+      "set",
+      "classic"
+    ],
+    "is_active": true,
+    "is_featured": true,
+    "is_new": true,
+    "slug": "pinafore-dress-and-bow-blouse-set"
+  },
+  {
+    "name": "Raffia Logo Slides",
+    "description": "Woven raffia slides with leather trim. Brand logo visible: publish only if genuine.",
+    "price": 450,
+    "compare_at_price": null,
+    "category": "shoes",
+    "gender": "women",
+    "garment_type": "accessory",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Natural",
+        "hex": "#e2cf9f"
+      }
+    ],
+    "stock": {
+      "36": 0,
+      "37": 0,
+      "38": 0,
+      "39": 0,
+      "40": 0,
+      "41": 0
+    },
+    "images": [
+      "/products/raffia-logo-slides.webp"
+    ],
+    "tags": [
+      "sandals",
+      "brand-check"
+    ],
+    "is_active": false,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "raffia-logo-slides"
+  },
+  {
+    "name": "Crystal Buckle Metallic Thong Sandals",
+    "description": "Metallic thong sandals with a crystal buckle. Brand mark on insole: publish only if genuine.",
+    "price": 420,
+    "compare_at_price": null,
+    "category": "shoes",
+    "gender": "women",
+    "garment_type": "accessory",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Platinum",
+        "hex": "#e6dcbc"
+      }
+    ],
+    "stock": {
+      "36": 0,
+      "37": 0,
+      "38": 0,
+      "39": 0,
+      "40": 0,
+      "41": 0
+    },
+    "images": [
+      "/products/crystal-buckle-metallic-thong-sandals.webp"
+    ],
+    "tags": [
+      "sandals",
+      "brand-check"
+    ],
+    "is_active": false,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "crystal-buckle-metallic-thong-sandals"
+  },
+  {
+    "name": "Interwoven Strap Slides (Beige)",
+    "description": "Leather slides with interwoven straps. Brand mark on insole: publish only if genuine.",
+    "price": 480,
+    "compare_at_price": null,
+    "category": "shoes",
+    "gender": "women",
+    "garment_type": "accessory",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Beige",
+        "hex": "#d8bf9f"
+      }
+    ],
+    "stock": {
+      "36": 0,
+      "37": 0,
+      "38": 0,
+      "39": 0,
+      "40": 0,
+      "41": 0
+    },
+    "images": [
+      "/products/interwoven-strap-slides-beige.webp"
+    ],
+    "tags": [
+      "sandals",
+      "brand-check"
+    ],
+    "is_active": false,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "interwoven-strap-slides-beige"
+  },
+  {
+    "name": "Pin Strap Leather Slides",
+    "description": "Leather slides with a pin-and-tab strap. Brand mark on insole: publish only if genuine.",
+    "price": 520,
+    "compare_at_price": null,
+    "category": "shoes",
+    "gender": "women",
+    "garment_type": "accessory",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Cognac",
+        "hex": "#b8763c"
+      }
+    ],
+    "stock": {
+      "36": 0,
+      "37": 0,
+      "38": 0,
+      "39": 0,
+      "40": 0,
+      "41": 0
+    },
+    "images": [
+      "/products/pin-strap-leather-slides.webp"
+    ],
+    "tags": [
+      "sandals",
+      "brand-check"
+    ],
+    "is_active": false,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "pin-strap-leather-slides"
+  },
+  {
+    "name": "Logo Cut-Out Rubber Slides",
+    "description": "Black rubber slides with a cut-out logo strap. Brand logo visible: publish only if genuine.",
+    "price": 380,
+    "compare_at_price": null,
+    "category": "shoes",
+    "gender": "unisex",
+    "garment_type": "accessory",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#141414"
+      }
+    ],
+    "stock": {
+      "36": 0,
+      "37": 0,
+      "38": 0,
+      "39": 0,
+      "40": 0,
+      "41": 0
+    },
+    "images": [
+      "/products/logo-cut-out-rubber-slides.webp"
+    ],
+    "tags": [
+      "sandals",
+      "brand-check"
+    ],
+    "is_active": false,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "logo-cut-out-rubber-slides"
+  },
+  {
+    "name": "Interwoven Strap Slides (Tan)",
+    "description": "Leather slides with interwoven straps. Brand mark on insole: publish only if genuine.",
+    "price": 480,
+    "compare_at_price": null,
+    "category": "shoes",
+    "gender": "women",
+    "garment_type": "accessory",
+    "fit": "regular",
+    "colors": [
+      {
+        "name": "Tan",
+        "hex": "#b5733c"
+      }
+    ],
+    "stock": {
+      "36": 0,
+      "37": 0,
+      "38": 0,
+      "39": 0,
+      "40": 0,
+      "41": 0
+    },
+    "images": [
+      "/products/interwoven-strap-slides-tan.webp"
+    ],
+    "tags": [
+      "sandals",
+      "brand-check"
+    ],
+    "is_active": false,
+    "is_featured": false,
+    "is_new": true,
+    "slug": "interwoven-strap-slides-tan"
+  }
+]

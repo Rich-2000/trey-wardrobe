@@ -1,0 +1,297 @@
+@import "@fontsource-variable/onest";
+@import "@fontsource-variable/space-grotesk";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══ Trey Wardrobe design system ══════════════════════════════════════════════
+   Semantic RGB tokens, light/dark/system themes, liquid glass and
+   micro-interactions in Trey's ember-and-ink palette.                           */
+:root, .theme-light {
+  --canvas: 246 244 239;      /* warm smoke page */
+  --surface: 255 255 255;
+  --surface-2: 240 237 231;
+  --surface-3: 228 224 216;
+  --line: 230 226 218;
+  --line-strong: 208 202 191;
+  --fg: 17 17 17;
+  --fg-soft: 61 59 56;
+  --fg-muted: 98 95 90;       /* 5.6:1 on canvas */
+  --fg-subtle: 140 136 129;
+  --deep: 17 17 17;           /* always-dark brand surfaces */
+  --deep-2: 28 28 31;
+  --inverse: 17 17 17;
+  --inverse-fg: 255 255 255;
+  --ember-50: 255 243 236;
+  --ember-100: 255 225 209;
+  --ember-700: 191 54 8;
+  --shadow: 17 17 17;
+  --glass: 255 255 255;
+  --glass-a: .62;
+  --glass-edge: 255 255 255;
+  --glass-edge-hi: 255 255 255 / .6;
+  --sv-ease: cubic-bezier(.22,1,.36,1);
+  color-scheme: light;
+}
+.dark .theme-light { color: rgb(var(--fg)); }
+.dark {
+  --canvas: 12 12 14;
+  --surface: 22 22 25;
+  --surface-2: 30 30 34;
+  --surface-3: 40 40 45;
+  --line: 40 40 45;
+  --line-strong: 62 62 69;
+  --fg: 242 240 235;
+  --fg-soft: 210 207 201;
+  --fg-muted: 165 162 156;
+  --fg-subtle: 125 122 117;
+  --deep: 22 22 25;
+  --deep-2: 32 32 36;
+  --inverse: 242 240 235;
+  --inverse-fg: 17 17 17;
+  --ember-50: 52 24 13;
+  --ember-100: 77 33 15;
+  --ember-700: 255 150 110;
+  --shadow: 0 0 0;
+  --glass: 26 26 30;
+  --glass-a: .6;
+  --glass-edge: 255 255 255;
+  --glass-edge-hi: 255 255 255 / .06;
+  color-scheme: dark;
+}
+
+/* smooth theme switch (class added for 300ms by the provider) */
+.theme-transitioning, .theme-transitioning *, .theme-transitioning *::before, .theme-transitioning *::after {
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease !important;
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
+  body { @apply bg-canvas text-fg antialiased font-sans; font-size: .875rem; letter-spacing: -0.003em; font-feature-settings: "rlig" 1, "calt" 1; }
+
+  /* ---- no sideways scrolling, on any device ----
+     1) root causes: grid/flex items may shrink below their content; media and form controls never exceed their box
+     2) safety net: the page itself can never pan horizontally (clip keeps position: sticky working) */
+  html, body { max-width: 100%; overflow-x: clip; overscroll-behavior-x: none; }
+  @supports not (overflow: clip) { body { overflow-x: hidden; } }
+  .grid > * { min-width: 0; }
+  img, video, canvas, iframe { max-width: 100%; }
+  input, select, textarea { max-width: 100%; min-width: 0; }
+  :where(h1, h2, h3, h4, p, dd, li) { overflow-wrap: break-word; }
+  * { border-color: rgb(var(--line)); }
+  ::selection { background: rgb(255 90 31 / .22); }
+  :where(a, button, [role="button"], [role="tab"], [role="switch"], [role="menuitem"], [role="option"], input, select, textarea, summary):focus-visible {
+    outline: 2px solid rgb(255 90 31 / .6); outline-offset: 2px; border-radius: 10px;
+  }
+  input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+  input[type="range"] { accent-color: #ff5a1f; }
+  table, .tabular, td, th { font-variant-numeric: tabular-nums; }
+  ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+  /* pointer cursor on anything clickable (desktop) */
+  @media (hover: hover) and (pointer: fine) {
+    a[href], button, summary, select, label:has(> input[type="checkbox"]), input[type="checkbox"], input[type="color"], input[type="range"], [role="button"], [role="option"], [role="menuitem"], [role="tab"], [role="radio"] { cursor: pointer; }
+    button:disabled, input:disabled, [aria-disabled="true"] { cursor: not-allowed; }
+  }
+  /* phones: keep fields at 16px so iOS doesn't zoom */
+  @media (max-width: 767px) and (pointer: coarse) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: 16px !important; }
+  }
+}
+
+@layer components {
+  /* Page container: fluid width with side padding that grows with the screen, capped at 1760px */
+  .container { width: 100%; max-width: 1760px; margin-inline: auto; padding-inline: 1rem; }
+  @media (min-width: 640px) { .container { padding-inline: 1.25rem; } }
+  @media (min-width: 768px) { .container { padding-inline: 1.75rem; } }
+  @media (min-width: 1024px) { .container { padding-inline: 2rem; } }
+  @media (min-width: 1280px) { .container { padding-inline: 2.5rem; } }
+  @media (min-width: 1536px) { .container { padding-inline: 3rem; } }
+  /* lets a scrolling strip inside .container run to the screen edges */
+  .bleed-x { --g: 1rem; margin-inline: calc(var(--g) * -1); padding-inline: var(--g); scroll-padding-inline: var(--g); }
+  @media (min-width: 640px) { .bleed-x { --g: 1.25rem; } }
+  @media (min-width: 768px) { .bleed-x { --g: 1.75rem; } }
+  @media (min-width: 1024px) { .bleed-x { --g: 2rem; } }
+
+  /* ---------- Liquid glass ---------- */
+  .glass {
+    @apply relative border shadow-glass;
+    background: rgb(var(--glass) / var(--glass-a));
+    border-color: rgb(var(--glass-edge) / .6);
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+  }
+  .dark .glass { border-color: rgb(255 255 255 / .08); }
+  .glass-strong { background: rgb(var(--glass) / .86); }
+  .glass-dark {
+    @apply relative border border-white/10 text-white;
+    background: rgb(17 17 17 / .55);
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: inset 0 1px 0 0 rgba(255,255,255,.08), 0 10px 40px -12px rgba(0,0,0,.6);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass { background: rgb(var(--glass) / .94); }
+  }
+  .glass-sheen::before {
+    content: ""; @apply pointer-events-none absolute inset-0 rounded-[inherit];
+    background: linear-gradient(135deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,.2) 100%);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; padding: 1px;
+  }
+  .dark .glass-sheen::before { opacity: .25; }
+
+  .pill { @apply inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface/70 px-4 text-sm font-medium text-fg backdrop-blur transition-all duration-300 ease-sv hover:border-line-strong hover:bg-surface active:scale-[.97]; }
+  .pill-active { @apply border-ember bg-ember text-white shadow-ember hover:border-ember-600 hover:bg-ember-600; }
+
+  /* segmented control (theme switch / tabs) */
+  .seg { @apply inline-flex gap-1 rounded-2xl bg-surface-2 p-1; }
+  .seg > button, .seg > a { @apply relative isolate inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 text-sm font-medium text-fg-muted transition hover:text-fg; }
+  .seg > [aria-checked="true"], .seg > [aria-current="page"] { @apply text-fg; }
+
+  .btn { @apply relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-2xl px-6 text-sm font-semibold transition-all duration-300 ease-sv active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-inverse text-inverse-fg hover:-translate-y-px hover:shadow-lift; }
+  .btn-ember { @apply btn text-white; background: linear-gradient(180deg, #ff7a45 0%, #ff5a1f 55%, #e8460d 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 10px 24px -10px rgba(255,90,31,.7); }
+  .btn-ember:not(:disabled):hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 14px 30px -10px rgba(255,90,31,.8); }
+  .btn-ghost { @apply btn border border-line bg-surface/70 text-fg backdrop-blur hover:border-line-strong hover:bg-surface; }
+  /* submit sheen */
+  .btn-ember::after, .btn-primary::after {
+    content: ""; position: absolute; inset: 0; transform: translateX(-120%); pointer-events: none;
+    background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.25) 50%, transparent 70%);
+  }
+  .btn-ember:not(:disabled):hover::after, .btn-primary:not(:disabled):hover::after { animation: sv-sheen .9s var(--sv-ease); }
+
+  .navlink { @apply relative isolate rounded-xl px-3.5 py-2 text-[13.5px] font-medium text-fg-muted transition-colors hover:text-fg; }
+  .navlink.is-active { @apply text-fg; }
+  .icon-btn { @apply relative grid h-9 w-9 place-items-center rounded-xl text-fg-muted transition hover:bg-surface-2 hover:text-fg active:scale-95; }
+  .toolbar { @apply flex items-center gap-0.5 rounded-2xl border border-line bg-surface/80 p-1 shadow-card backdrop-blur; }
+
+  .field { @apply w-full rounded-2xl border border-line bg-surface/80 px-4 py-3 text-[15px] text-fg outline-none transition placeholder:text-fg-subtle hover:border-line-strong focus:border-ember focus:bg-surface focus:ring-4 focus:ring-ember/15; }
+  .label { @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[.08em] text-fg-muted; }
+  .kbd { @apply inline-flex h-5 items-center rounded-md border border-line bg-surface-2 px-1.5 text-[10.5px] font-semibold text-fg-subtle; }
+
+  /* shimmer skeleton */
+  .skeleton { @apply relative overflow-hidden rounded-2xl bg-surface-2; }
+  .skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgb(255 255 255 / .55), transparent); animation: shimmer 1.4s infinite; }
+  .dark .skeleton::after { background: linear-gradient(90deg, transparent, rgb(255 255 255 / .05), transparent); }
+
+  .admin-card { @apply rounded-3xl border border-line bg-surface p-5 shadow-card; }
+  .menu-panel { @apply rounded-2xl border border-line bg-surface p-1.5 shadow-pop; }
+  .menu-item { @apply flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm text-fg transition hover:bg-surface-2; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .no-scrollbar, .mp-strip { scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; }
+  .no-scrollbar::-webkit-scrollbar, .mp-strip::-webkit-scrollbar { display: none; }
+  .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+  .scroll-thin { scrollbar-width: thin; scrollbar-color: rgb(var(--line-strong)) transparent; }
+}
+
+@keyframes ring { 0%,100% { transform: rotate(0) } 20% { transform: rotate(14deg) } 40% { transform: rotate(-12deg) } 60% { transform: rotate(8deg) } 80% { transform: rotate(-4deg) } }
+@keyframes sv-sheen { to { transform: translateX(120%); } }
+
+/* top progress bar on navigation */
+.sv-progress { width: 40%; background: linear-gradient(90deg, transparent, #ff5a1f, #e3a21a, transparent); animation: sv-progress 1.1s var(--sv-ease) infinite; }
+@keyframes sv-progress { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+
+/* a value or row that just changed live */
+.sv-flash { animation: sv-flash 1.6s var(--sv-ease); }
+@keyframes sv-flash { 0% { background-color: rgb(255 90 31 / .14); } 100% { background-color: transparent; } }
+
+/* ambient liquid blobs (auth + hero backgrounds) */
+.sv-liquid { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.sv-liquid i { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .45; animation: sv-liquid 22s ease-in-out infinite; }
+.sv-liquid i:nth-child(1) { width: 52vmax; height: 52vmax; left: -14vmax; top: -18vmax; background: radial-gradient(circle at 35% 35%, #ff8a4c, transparent 68%); }
+.sv-liquid i:nth-child(2) { width: 44vmax; height: 44vmax; right: -12vmax; top: 18vh; background: radial-gradient(circle, #46c2c2, transparent 66%); animation-delay: -7s; }
+.sv-liquid i:nth-child(3) { width: 30vmax; height: 30vmax; left: 30vw; bottom: -16vmax; background: radial-gradient(circle, #efbd4e, transparent 66%); opacity: .3; animation-delay: -14s; }
+.dark .sv-liquid i { opacity: .18; }
+@keyframes sv-liquid { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(3%,4%,0) scale(1.06); } }
+
+/* ═══ Admin shell ═══
+   The deep sidebar frames a rounded working panel; the active item is a canvas-coloured
+   tab that melts into the panel with curved corners. */
+.sv-nav-active { position: relative; background: rgb(var(--canvas)); color: rgb(var(--fg)); border-top-left-radius: 18px; border-bottom-left-radius: 18px; }
+.sv-nav-active::before, .sv-nav-active::after { content: ""; position: absolute; right: 0; width: 18px; height: 18px; pointer-events: none; }
+.sv-nav-active::before { top: -18px; background: radial-gradient(circle at 0 0, transparent 17.5px, rgb(var(--canvas)) 18px); }
+.sv-nav-active::after { bottom: -18px; background: radial-gradient(circle at 0 100%, transparent 17.5px, rgb(var(--canvas)) 18px); }
+/* ═══ Admin colour ═══
+   The dashboard is mostly black and white, with the shop's two brand accents used sparingly:
+   orange for primary actions and things that need attention, green for money in and success.
+   Inside .admin-mono the extra hues (sky, violet) are remapped to ash so only those two remain;
+   red stays for destructive actions and errors. */
+.admin-mono {
+  --canvas: 250 250 250; --surface: 255 255 255; --surface-2: 244 244 245; --surface-3: 228 228 231;
+  --line: 228 228 231; --line-strong: 212 212 216;
+  --mono-ink: 24 24 27; --mono-soft: 244 244 245; --mono-mid: 161 161 170;
+}
+.dark .admin-mono {
+  --canvas: 12 12 14; --surface: 22 22 25; --surface-2: 32 32 36; --surface-3: 44 44 49;
+  --line: 39 39 43; --line-strong: 58 58 64;
+  --mono-ink: 244 244 245; --mono-soft: 32 32 36; --mono-mid: 113 113 122;
+}
+:root .admin-mono :is(.bg-sky-100, .bg-violet-100, .bg-rose-100) { background: rgb(var(--mono-soft)); }
+:root .admin-mono :is(.text-sky-800, .text-violet-800, .text-rose-700.bg-rose-100) { color: rgb(var(--mono-ink)); }
+:root .admin-mono :is(.bg-sky-500, .bg-violet-500, .bg-rose-500) { background: rgb(var(--mono-mid)); }
+/* Orange → black: primary buttons, badges, highlights and "needs attention" states use ink.
+   Green (money in, success, live) and red (destructive, errors) are untouched. */
+:root .admin-mono :is(.text-ember, .text-ember-700, .text-amber-500, .text-amber-700, .text-amber-800, .text-amber-900, .text-amber-300, .hover\:text-ember:hover) { color: rgb(var(--mono-ink)); }
+:root .admin-mono :is(.bg-ember, .bg-ember-600, .bg-amber-900, .pill-active) { background: rgb(var(--mono-ink)); color: rgb(var(--canvas)); border-color: rgb(var(--mono-ink)); box-shadow: none; }
+:root .admin-mono :is(.hover\:bg-ember-600:hover) { background: rgb(var(--mono-ink) / .85); }
+:root .admin-mono :is(.bg-ember-50, .bg-ember-100, .bg-ember\/10, .bg-ember\/\[\.04\], .bg-amber-50, .bg-amber-100, .hover\:bg-ember-100:hover) { background: rgb(var(--mono-soft)); }
+:root .admin-mono :is(.border-ember, .border-ember\/30, .border-amber-200, .border-amber-300) { border-color: rgb(var(--line-strong)); }
+:root .admin-mono :is(.ring-ember, .ring-ember\/40, .ring-ember\/20, .focus-visible\:ring-ember:focus-visible) { --tw-ring-color: rgb(var(--mono-ink) / .35); }
+:root .admin-mono :is(.bg-amber-400, .bg-amber-500) { background: rgb(var(--mono-ink)); color: rgb(var(--canvas)); }
+:root .admin-mono .shadow-ember { box-shadow: 0 10px 24px -14px rgb(0 0 0 / .5); }
+:root .admin-mono .bg-ember\/40 { background: rgb(255 255 255 / .12); }
+:root .admin-mono .from-ember { --tw-gradient-from: rgb(var(--mono-ink)) var(--tw-gradient-from-position); --tw-gradient-to: rgb(var(--mono-ink) / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+:root .admin-mono .to-amber-400 { --tw-gradient-to: rgb(var(--mono-ink) / .78) var(--tw-gradient-to-position); }
+:root .admin-mono :is(.from-ember.text-white, .from-ember .text-white) { color: rgb(var(--canvas)); }
+/* on the always-dark panels (e.g. "Update status"), black buttons would vanish: use white */
+:root .admin-mono .bg-deep .bg-ember { background: #ffffff; color: #111113; }
+:root .admin-mono .bg-deep .text-amber-300 { color: #ffffff; }
+.admin-mono .btn-ember { background: rgb(var(--mono-ink)); color: rgb(var(--canvas)); box-shadow: 0 10px 24px -14px rgb(0 0 0 / .55); }
+.admin-mono .btn-ember:not(:disabled):hover { background: rgb(var(--mono-ink) / .86); box-shadow: 0 14px 28px -14px rgb(0 0 0 / .6); }
+.admin-mono .field:focus { border-color: rgb(var(--mono-ink) / .55); --tw-ring-color: rgb(var(--mono-ink) / .08); }
+.admin-mono .sv-liquid { display: none; }
+
+/* Admin frame: smoke-white sidebar in light mode, soft black in dark mode. Both layers are
+   full-height and fixed, so the gradient lines up across the sidebar and the panel frame. */
+.admin-side, .admin-shell { --side-fg: 24 24 27; }
+.dark .admin-side, .dark .admin-shell { --side-fg: 255 255 255; }
+.admin-side { background: linear-gradient(180deg, #f4f4f5 0%, #efeff1 55%, #e9e9ec 100%); }
+.dark .admin-side { background: linear-gradient(180deg, #1c1c1f 0%, #18181b 55%, #141416 100%); }
+@media (min-width: 1024px) {
+  .admin-shell { background: linear-gradient(180deg, #f4f4f5 0%, #efeff1 55%, #e9e9ec 100%); }
+  .dark .admin-shell { background: linear-gradient(180deg, #1c1c1f 0%, #18181b 55%, #141416 100%); }
+}
+.mp-panel { overscroll-behavior: contain; }
+.mp-panel::-webkit-scrollbar { width: 12px; }
+.mp-panel::-webkit-scrollbar-track { background: transparent; margin-block: 26px; }
+.mp-panel::-webkit-scrollbar-thumb { background: rgb(var(--line-strong)); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+.mp-panel:hover::-webkit-scrollbar-thumb { background-color: rgb(var(--fg-subtle) / .6); }
+.sidebar-scroll { scrollbar-width: none; }
+.sidebar-scroll::-webkit-scrollbar { display: none; }
+nav[aria-label="Admin"] a svg { transition: transform .2s var(--sv-ease); }
+nav[aria-label="Admin"] a:hover svg { transform: translateX(2px) scale(1.06); }
+
+/* ═══ Dark-mode softening for status tints ═══ */
+.dark .bg-amber-50 { background-color: rgb(58 40 8 / .6); } .dark .bg-amber-100 { background-color: rgb(70 48 10 / .7); }
+.dark .text-amber-900, .dark .text-amber-800 { color: #f5c96a; } .dark .border-amber-200, .dark .border-amber-300 { border-color: rgb(120 84 20 / .6); }
+.dark .bg-emerald-50 { background-color: rgb(16 48 30 / .6); } .dark .bg-emerald-100 { background-color: rgb(20 60 36 / .7); } .dark .text-emerald-800, .dark .text-emerald-700 { color: #8fdca9; }
+.dark .bg-rose-50 { background-color: rgb(64 18 24 / .6); } .dark .bg-rose-100 { background-color: rgb(80 22 30 / .7); } .dark .text-rose-700, .dark .text-rose-800 { color: #f6a0aa; }
+.dark .bg-sky-100 { background-color: rgb(14 50 70 / .7); } .dark .text-sky-800 { color: #8fd0f0; }
+.dark .bg-violet-100 { background-color: rgb(44 30 76 / .7); } .dark .text-violet-800 { color: #c6b4f5; }
+.dark .hover\:bg-amber-100:hover { background-color: rgb(80 56 12 / .8); }
+
+/* micro-interactions */
+.sv-shake { animation: sv-shake .42s cubic-bezier(.36,.07,.19,.97); }
+@keyframes sv-shake { 10%,90% { transform: translateX(-1px); } 20%,80% { transform: translateX(3px); } 30%,50%,70% { transform: translateX(-5px); } 40%,60% { transform: translateX(5px); } }
+/* page enter: opacity only, so fixed bars and drawers inside pages are never affected */
+.sv-page { animation: sv-page .32s cubic-bezier(.22,1,.36,1); }
+@keyframes sv-page { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* back-to-top: clear the phone's home indicator, and lift above the product page's sticky add-to-bag bar */
+.back-to-top { bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + .75rem)); transition: bottom .35s var(--sv-ease); }
+html[data-sticky-bar] .back-to-top { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 5.25rem); }
