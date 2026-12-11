@@ -1,6 +1,7 @@
 "use client";
 import { Check, Monitor, Moon, Sun } from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/format";
 
 type Theme = "light" | "dark" | "system";
@@ -10,15 +11,28 @@ const Ctx = createContext<{ theme: Theme; resolved: "light" | "dark"; setTheme: 
 });
 
 const system = () => (typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+/** Browser / status-bar colour. It must equal the header's background exactly, or phones show a
+ *  hard line where the status bar meets the header. The admin uses a cooler white than the shop. */
+export const BAR_COLOURS = { shop: { light: "#f6f4ef", dark: "#0c0c0e" }, admin: { light: "#fafafa", dark: "#0c0c0e" } } as const;
+export function syncThemeColour(r?: "light" | "dark") {
+  if (typeof document === "undefined") return;
+  const mode = r ?? (document.documentElement.classList.contains("dark") ? "dark" : "light");
+  const area = location.pathname.startsWith("/admin") ? "admin" : "shop";
+  const c = BAR_COLOURS[area][mode];
+  // exactly one tag, with no media query, so the app's own Light/Dark choice wins over the device setting
+  const tags = document.querySelectorAll('meta[name="theme-color"]');
+  tags.forEach((t, i) => (i === 0 ? (t.removeAttribute("media"), t.setAttribute("content", c)) : t.remove()));
+  if (!tags.length) { const m = document.createElement("meta"); m.name = "theme-color"; m.content = c; document.head.appendChild(m); }
+}
 function apply(r: "light" | "dark") {
   const el = document.documentElement;
   el.classList.toggle("dark", r === "dark");
   el.style.colorScheme = r;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", r === "dark" ? "#0c0c0e" : "#f6f4ef");
+  syncThemeColour(r);
 }
 
 /** Runs before paint (inlined in <head>) so the page never flashes the wrong theme. */
-export const themeScript = `(function(){try{var t=localStorage.getItem("${KEY}")||"system";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);if(d)document.documentElement.classList.add("dark");document.documentElement.style.colorScheme=d?"dark":"light"}catch(e){}})()`;
+export const themeScript = `(function(){try{var t=localStorage.getItem("${KEY}")||"system";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);if(d)document.documentElement.classList.add("dark");document.documentElement.style.colorScheme=d?"dark":"light";var a=location.pathname.indexOf("/admin")===0;var c=d?"#0c0c0e":a?"#fafafa":"#f6f4ef";var m=document.querySelector('meta[name="theme-color"]');if(m){m.removeAttribute("media");m.setAttribute("content",c)}}catch(e){}})()`;
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("system");
@@ -49,6 +63,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 }
 
 export const useTheme = () => useContext(Ctx);
+
+/** Re-checks the status-bar colour when moving between the shop and the admin. */
+export function ThemeColourSync() {
+  const path = usePathname();
+  const { resolved } = useTheme();
+  useEffect(() => { syncThemeColour(); }, [path, resolved]);
+  return null;
+}
 
 const OPTS = [
   { v: "light", l: "Light", I: Sun },

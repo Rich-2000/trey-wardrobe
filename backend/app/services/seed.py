@@ -10,6 +10,56 @@ from ..core.serialize import to_minor
 from ..models.schemas import utcnow
 
 log = logging.getLogger("trey.seed")
+
+# Typical signs of UTF-8 text that was decoded as Windows-1252 / Latin-1 ("Ã©" for "é", "â‚µ" for "₵")
+_MOJIBAKE = ("Ã", "Â", "â€", "â‚", "Ä", "Å")
+
+
+def fix_mojibake(s: str) -> str:
+    """Repairs text that was saved double-encoded. Text that is already correct is returned unchanged:
+    the repair only applies when it decodes cleanly, so a genuine "â" or "Ã" is never altered."""
+    if not isinstance(s, str) or not any(m in s for m in _MOJIBAKE):
+        return s
+    for codec in ("cp1252", "latin-1"):
+        try:
+            fixed = s.encode(codec).decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            continue
+        if fixed != s:
+            return fixed
+    return s
+
+
+def _fix_value(v):
+    if isinstance(v, str):
+        return fix_mojibake(v)
+    if isinstance(v, list):
+        return [_fix_value(x) for x in v]
+    if isinstance(v, dict):
+        return {k: _fix_value(x) for k, x in v.items()}
+    return v
+
+
+async def repair_text_encoding() -> int:
+    """One pass over products whose text looks garbled; safe to run on every start (no match, no writes)."""
+    d = db()
+    pattern = "|".join(_MOJIBAKE)
+    query = {"$or": [{f: {"$regex": pattern}} for f in ("name", "description", "colors.name", "details", "care")]}
+    fixed = 0
+    async for doc in d.products.find(query):
+        patch = {}
+        for k, v in doc.items():
+            if k in ("_id", "slug", "images", "created_at", "updated_at"):
+                continue
+            nv = _fix_value(v)
+            if nv != v:
+                patch[k] = nv
+        if patch:
+            await d.products.update_one({"_id": doc["_id"]}, {"$set": patch})
+            fixed += 1
+    if fixed:
+        log.info("Repaired garbled text in %d product(s)", fixed)
+    return fixed
 CATALOGUE = Path(__file__).with_name("fallback-catalogue.json")
 FALLBACK_VERSION = 8  # bump when the bundled demo catalogue changes
 
@@ -53,7 +103,8 @@ async def seed() -> None:
     if settings.SEED_FALLBACK_PRODUCTS and not store.get("fallback_seeded") and not store.get("fallback_removed"):
         now = utcnow()
         docs = []
-        for p in json.loads(CATALOGUE.read_text()):
+        # encoding must be explicit: on Windows Python defaults to cp1252 and "Ombré" became "OmbrÃ©"
+        for p in json.loads(CATALOGUE.read_text(encoding="utf-8")):
             docs.append(
                 {
                     **{k: v for k, v in p.items() if k not in ("price", "compare_at_price")},
@@ -68,6 +119,11 @@ async def seed() -> None:
             await d.products.update_one({"slug": doc["slug"]}, {"$setOnInsert": doc}, upsert=True)
         await d.settings.update_one({"_id": "store"}, {"$set": {"fallback_seeded": True, "fallback_version": FALLBACK_VERSION}})
         log.info("Seeded %d fallback products", len(docs))
+
+    try:
+        await repair_text_encoding()
+    except Exception:  # never block start-up over a cosmetic repair
+        log.exception("Text repair skipped")
 
     owner = settings.ADMIN_EMAIL.strip().lower()
     if settings.ADMIN_PASSWORD and not await d.admins.find_one({"email": owner}):

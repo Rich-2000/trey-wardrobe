@@ -129,7 +129,7 @@ function Notifications({ notes, setNotes }: { notes: Note[]; setNotes: React.Dis
       </button>
       <AnimatePresence>
         {open && (
-          <motion.div initial={{ opacity: 0, y: -6, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: 0.97 }} transition={{ duration: 0.16 }} className="menu-panel fixed inset-x-3 top-[4.25rem] z-50 origin-top !p-0 sm:absolute sm:inset-x-auto sm:right-0 sm:top-11 sm:w-[360px] sm:origin-top-right">
+          <motion.div initial={{ opacity: 0, y: -6, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: 0.97 }} transition={{ duration: 0.16 }} className="menu-panel fixed inset-x-3 top-[calc(4.25rem+var(--safe-top))] z-50 origin-top !p-0 sm:absolute sm:inset-x-auto sm:right-0 sm:top-11 sm:w-[360px] sm:origin-top-right">
             <div className="flex items-center justify-between border-b border-line px-4 py-3">
               <p className="text-sm font-semibold">Live activity {unread > 0 && <span className="ml-1 rounded-full bg-ember-50 px-1.5 py-0.5 text-[11px] font-bold text-ember-700">{unread} new</span>}</p>
               {unread > 0 && <button onClick={() => setNotes((n) => n.map((x) => ({ ...x, read: true })))} className="text-xs font-medium text-ember hover:underline">Mark all read</button>}
@@ -173,7 +173,7 @@ function AccountMenu({ onSignOut }: { onSignOut: () => void }) {
       <input ref={photoInput} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => { photo.upload(e.target.files?.[0]); e.target.value = ""; }} />
       <AnimatePresence>
         {open && (
-          <motion.div initial={{ opacity: 0, y: -6, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: 0.97 }} transition={{ duration: 0.16 }} className="menu-panel fixed inset-x-3 top-[4.25rem] z-50 max-h-[calc(100dvh-5.5rem)] origin-top overflow-y-auto overscroll-contain sm:absolute sm:inset-x-auto sm:right-0 sm:top-11 sm:w-72 sm:origin-top-right">
+          <motion.div initial={{ opacity: 0, y: -6, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: 0.97 }} transition={{ duration: 0.16 }} className="menu-panel fixed inset-x-3 top-[calc(4.25rem+var(--safe-top))] z-50 max-h-[calc(100dvh-5.5rem-var(--safe-top))] origin-top overflow-y-auto overscroll-contain sm:absolute sm:inset-x-auto sm:right-0 sm:top-11 sm:w-72 sm:origin-top-right">
             <div className="flex items-center gap-3 px-3 py-2">
               <AdminAvatar admin={admin} size={40} />
               <div className="min-w-0">
@@ -233,7 +233,7 @@ function MobileDrawer({ onClose, nav, user }: { onClose: () => void; nav: React.
         onDragEnd={(_, info) => { if (info.offset.x > 80 || info.velocity.x > 500) onClose(); }}
         className="fixed inset-y-0 right-0 z-50 flex rounded-l-[24px] w-[300px] max-w-[88vw] flex-col admin-side text-[rgb(var(--side-fg))] shadow-pop lg:hidden"
       >
-        <div className="flex h-16 shrink-0 items-center justify-between pl-5 pr-3">
+        <div className="pt-safe flex h-[calc(4rem+var(--safe-top))] shrink-0 items-center justify-between pl-5 pr-3">
           <Logo />
           <button ref={closeRef} onClick={onClose} className="grid h-10 w-10 place-items-center rounded-xl transition hover:bg-[rgb(var(--side-fg)/.1)] active:scale-95" aria-label="Close menu"><X className="h-5 w-5" /></button>
         </div>
@@ -262,6 +262,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [cmdOpen, setCmdOpen] = useState(false);
   const [notes, setNotes] = useState<Note[]>([]);
   const [isMac, setIsMac] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const isLogin = path === "/admin/login";
 
@@ -271,6 +272,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }, []);
   useEffect(() => { try { localStorage.setItem("trey-admin-nav", collapsed ? "1" : "0"); } catch {} }, [collapsed]);
   useEffect(() => { panel.current?.scrollTo({ top: 0 }); setDrawer(false); }, [path]);
+  // phones scroll the window, desktop scrolls the rounded panel: either one frosts the header
+  useEffect(() => {
+    const el = panel.current;
+    const read = () => setScrolled(window.scrollY > 4 || (el?.scrollTop ?? 0) > 4);
+    read();
+    window.addEventListener("scroll", read, { passive: true });
+    el?.addEventListener("scroll", read, { passive: true });
+    return () => { window.removeEventListener("scroll", read); el?.removeEventListener("scroll", read); };
+  }, [ready, isLogin]);
   useEffect(() => {
     const h = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setCmdOpen((o) => !o); } };
     window.addEventListener("keydown", h);
@@ -408,7 +418,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
       {/* the rounded working panel (scrolls on its own on desktop) */}
       <div ref={panel} className={cn("mp-panel min-w-0 overflow-x-clip bg-canvas lg:fixed lg:bottom-3 lg:right-3 lg:top-3 lg:overflow-y-auto lg:rounded-[24px] lg:transition-[left] lg:duration-300 lg:ease-sv", collapsed ? "lg:left-[76px]" : "lg:left-[244px]")}>
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line/70 bg-canvas/85 px-3 backdrop-blur-xl sm:px-6 lg:px-7">
+        {/* Phones and tablets: the header starts at the very top of the screen (under the notch / status bar),
+            matches the browser bar colour exactly and has no border line; it frosts with a soft shadow once
+            the page scrolls. Desktop keeps the hairline inside the rounded panel. */}
+        <header className={cn(
+          "pt-safe sticky top-0 z-30 flex h-[calc(4rem+var(--safe-top))] items-center gap-3 pl-[max(.75rem,env(safe-area-inset-left))] pr-[max(.75rem,env(safe-area-inset-right))] transition-[background-color,box-shadow] duration-300 sm:px-6 lg:h-16 lg:border-b lg:border-line/70 lg:bg-canvas/85 lg:pt-0 lg:shadow-none lg:backdrop-blur-xl lg:px-7",
+          scrolled ? "bg-canvas/85 shadow-[0_10px_30px_-22px_rgb(0_0_0/.45)] backdrop-blur-xl backdrop-saturate-150" : "bg-canvas"
+        )}>
           <TopProgress />
           <Link href="/admin" aria-label="Trey Wardrobe admin home" className="shrink-0 transition active:scale-95 lg:hidden">
             <LogoMark className="h-9 w-9 sm:hidden" />

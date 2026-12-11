@@ -11,7 +11,8 @@ export default function StoreLayout({ children }: { children: React.ReactNode })
     <>
       <StoreBridge />
       <Navbar />
-      <main className="min-h-[60vh]">{children}</main>
+      {/* phones: the header is flush with the top, so give every page the same 12px breathing room it had before */}
+      <main className="min-h-[60vh] pt-3 md:pt-0">{children}</main>
       <div className="bg-deep lg:bg-transparent">
         <Footer />
       </div>

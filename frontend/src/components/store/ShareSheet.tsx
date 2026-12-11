@@ -4,14 +4,17 @@ import { Check, Copy, Link2, MessageCircle, Send, Share2, X } from "lucide-react
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { money } from "@/lib/format";
+import { shareImagePath } from "@/lib/site";
 import type { Product } from "@/lib/types";
+import { DialogLayer, dialogMotion } from "@/components/ui/dialog";
 import { ProductVisual } from "./ProductVisual";
 
 const FB = () => <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.4V14h2.8v8h3.3z" /></svg>;
 const XLogo = () => <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden><path d="M17.7 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L1.8 3h6.4l4.4 5.9L17.7 3zm-1.1 16.2h1.7L7.5 4.7H5.7l10.9 14.5z" /></svg>;
 
 /** Share a product: WhatsApp, Facebook, X, Telegram, copy link or the phone's own share menu.
- *  Links unfurl with the product photo, name and price thanks to server-rendered preview tags. */
+ *  Every option sends the link alone, so chats show one clean card (big photo on top, then the
+ *  product name and price, then the site name) with no repeated text above it. */
 export function ShareSheet({ p, open, onClose }: { p: Product; open: boolean; onClose: () => void }) {
   const [url, setUrl] = useState("");
   const [copied, setCopied] = useState(false);
@@ -23,13 +26,19 @@ export function ShareSheet({ p, open, onClose }: { p: Product; open: boolean; on
     return () => document.removeEventListener("keydown", k);
   }, [open, onClose]);
 
-  const text = `${p.name} for ${money(p.price)} at Trey Wardrobe`;
+  // Ask the server for the preview image as soon as the menu opens: by the time the link is pasted
+  // into WhatsApp the image is already made and cached, so the photo appears straight away.
+  useEffect(() => {
+    if (!open || !url) return;
+    fetch(shareImagePath(p.slug, p.images[0])).catch(() => {});
+  }, [open, url, p.slug, p.images]);
+
   const enc = encodeURIComponent;
   const targets = [
-    { label: "WhatsApp", href: `https://wa.me/?text=${enc(`${text}\n${url}`)}`, bg: "bg-[#25d366]", icon: <MessageCircle className="h-5 w-5" /> },
+    { label: "WhatsApp", href: `https://wa.me/?text=${enc(url)}`, bg: "bg-[#25d366]", icon: <MessageCircle className="h-5 w-5" /> },
     { label: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`, bg: "bg-[#1877f2]", icon: <FB /> },
-    { label: "X", href: `https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(url)}`, bg: "bg-black", icon: <XLogo /> },
-    { label: "Telegram", href: `https://t.me/share/url?url=${enc(url)}&text=${enc(text)}`, bg: "bg-[#229ed9]", icon: <Send className="h-5 w-5" /> },
+    { label: "X", href: `https://twitter.com/intent/tweet?url=${enc(url)}`, bg: "bg-black", icon: <XLogo /> },
+    { label: "Telegram", href: `https://t.me/share/url?url=${enc(url)}`, bg: "bg-[#229ed9]", icon: <Send className="h-5 w-5" /> },
   ];
 
   const copy = async () => {
@@ -43,7 +52,8 @@ export function ShareSheet({ p, open, onClose }: { p: Product; open: boolean; on
     }
   };
   const native = async () => {
-    try { await navigator.share({ title: p.name, text, url }); onClose(); } catch {}
+    // link only: with a title or text, some apps paste extra words above the preview card
+    try { await navigator.share({ url }); onClose(); } catch {}
   };
 
   return (
@@ -51,17 +61,13 @@ export function ShareSheet({ p, open, onClose }: { p: Product; open: boolean; on
       {open && (
         <>
           <motion.div className="fixed inset-0 z-[90] bg-black/45 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
-          <div className="pointer-events-none fixed inset-0 z-[91] flex items-end justify-center sm:items-center sm:p-4">
+          <DialogLayer className="z-[91]">
             <motion.div
               role="dialog"
               aria-modal="true"
               aria-label="Share this product"
-              initial={{ opacity: 0, y: 40, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 30, scale: 0.98 }}
-              transition={{ type: "spring", damping: 30, stiffness: 320 }}
-              className="pointer-events-auto w-full max-w-md rounded-t-[1.75rem] border border-line bg-surface p-5 shadow-pop sm:rounded-[1.75rem]"
-              style={{ paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))" }}
+              {...dialogMotion}
+              className="w-full max-w-md overflow-y-auto overscroll-contain rounded-[1.75rem] border border-line bg-surface p-4 shadow-pop sm:p-5"
             >
               <div className="flex items-center justify-between">
                 <p className="font-display text-lg font-bold">Share</p>
@@ -96,7 +102,7 @@ export function ShareSheet({ p, open, onClose }: { p: Product; open: boolean; on
                 <button onClick={native} className="btn-ghost mt-2 h-11 w-full"><Share2 className="h-4 w-4" /> More options (Instagram, Snapchat, SMS…)</button>
               )}
             </motion.div>
-          </div>
+          </DialogLayer>
         </>
       )}
     </AnimatePresence>

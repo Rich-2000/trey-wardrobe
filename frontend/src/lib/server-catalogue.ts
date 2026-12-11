@@ -3,6 +3,7 @@ import { FALLBACK_PRODUCTS } from "./fallback";
 import type { Product } from "./types";
 
 const API = (process.env.API_INTERNAL_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
+export const API_ORIGIN = API;
 
 /** Server-side product lookup for previews and SEO. Falls back to the bundled catalogue. */
 export async function fetchProductServer(slug: string): Promise<Product | null> {

@@ -104,7 +104,7 @@ function ProductsInner() {
       </div>
 
       {selected.size > 0 && (
-        <div className="sticky top-16 z-20 flex items-center justify-between rounded-2xl bg-deep px-4 py-3 text-sm text-white lg:top-4">
+        <div className="sticky top-[calc(4rem+var(--safe-top))] z-20 flex items-center justify-between rounded-2xl bg-deep px-4 py-3 text-sm text-white lg:top-4">
           <span>{selected.size} selected</span>
           <div className="flex gap-2">
             <button onClick={() => setSelected(new Set())} className="rounded-full px-3 py-1.5 hover:bg-white/10">Clear</button>

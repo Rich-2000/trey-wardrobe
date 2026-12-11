@@ -79,7 +79,7 @@ export function CartDrawer() {
             }}
             className="fixed inset-y-0 right-0 z-[61] flex w-full max-w-md flex-col border-l border-line bg-canvas shadow-2xl sm:rounded-l-[2rem]"
           >
-            <div className="flex items-center justify-between border-b border-line px-6 py-5">
+            <div className="flex items-center justify-between border-b border-line px-6 pb-5" style={{ paddingTop: "calc(1.25rem + env(safe-area-inset-top))" }}>
               <div>
                 <h2 className="flex items-center gap-2 font-display text-xl font-bold">
                   Your bag {syncing && <RefreshCw className="h-3.5 w-3.5 animate-spin text-fg-subtle" aria-label="Checking prices" />}

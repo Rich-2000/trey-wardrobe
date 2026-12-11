@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { AppToaster } from "@/components/ui/AppToaster";
-import { ThemeProvider, themeScript } from "@/components/ui/theme";
+import { ThemeColourSync, ThemeProvider, themeScript } from "@/components/ui/theme";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -16,10 +16,6 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f4ef" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c0c0e" },
-  ],
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -29,12 +25,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* one status-bar colour tag; the script below and ThemeColourSync keep it equal to the header */}
+        <meta name="theme-color" content="#f6f4ef" />
         {/* applies the saved theme before first paint, so there is no flash */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
         <ThemeProvider>
           <MotionProvider>
+            <ThemeColourSync />
             {children}
             <AppToaster />
           </MotionProvider>

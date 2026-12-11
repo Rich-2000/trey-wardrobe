@@ -6,7 +6,7 @@ import { Suspense, useEffect, useState } from "react";
 import { ProductCard, ProductSkeleton } from "@/components/store/ProductCard";
 import { CATEGORY_LABEL, cn, isHair } from "@/lib/format";
 import { useProducts, useScrollLock } from "@/lib/hooks";
-import { SheetHandle, useSheetDrag } from "@/components/ui/sheet";
+import { DialogLayer, dialogMotion } from "@/components/ui/dialog";
 
 const SORTS = [
   ["newest", "Newest"],
@@ -27,7 +27,6 @@ function ShopInner() {
   const router = useRouter();
   const path = usePathname();
   const [panel, setPanel] = useState(false);
-  const sheet = useSheetDrag(() => setPanel(false));
   useScrollLock(panel);
 
   const category = params.get("category") ?? "";
@@ -116,7 +115,7 @@ function ShopInner() {
           </span>
         </div>
       </div>
-            <div className="bleed-x sticky top-[76px] z-20 mt-5 flex flex-col gap-3 bg-canvas/80 py-3 backdrop-blur-xl md:top-[92px] md:flex-row md:items-center lg:!mx-0 lg:rounded-2xl lg:!px-0 lg:py-2 lg:bg-transparent lg:backdrop-blur-none">
+            <div className="bleed-x top-below-shop-header sticky z-20 mt-5 flex flex-col gap-3 bg-canvas/80 py-3 backdrop-blur-xl md:top-[92px] md:flex-row md:items-center lg:!mx-0 lg:rounded-2xl lg:!px-0 lg:py-2 lg:bg-transparent lg:backdrop-blur-none">
         <div role="radiogroup" aria-label="Shop for" className={cn("seg self-start", isHair(category) && "hidden")}>
           {[["", "Everyone"], ["women", "Women"], ["men", "Men"], ["unisex", "Unisex"]].map(([g, l]) => (
             <button key={g || "all"} role="radio" aria-checked={gender === g} onClick={() => setParam({ gender: g || undefined })} className="relative">
@@ -187,9 +186,9 @@ function ShopInner() {
         {panel && (
           <>
             <motion.div className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setPanel(false)} />
-            <motion.div role="dialog" aria-modal="true" aria-label="Filters" {...sheet.motionProps} initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ type: "spring", damping: 30, stiffness: 300 }} className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[88dvh] max-w-2xl flex-col rounded-t-[2rem] border-t border-line bg-bone shadow-pop sm:inset-x-4 sm:rounded-b-none">
-              <SheetHandle {...sheet.handleProps} className="!flex shrink-0 pt-1" />
-              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-2 sm:px-6">
+            <DialogLayer className="z-50">
+            <motion.div role="dialog" aria-modal="true" aria-label="Filters" {...dialogMotion} className="flex w-full max-w-lg flex-col overflow-hidden rounded-[1.75rem] border border-line bg-bone shadow-pop sm:rounded-[2rem]">
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-2 pt-4 sm:px-6 sm:pt-6">
               <div className="mb-5 flex items-center justify-between">
                 <p className="font-display text-xl font-bold">Filters</p>
                 <button onClick={() => setPanel(false)} className="grid h-10 w-10 place-items-center rounded-full bg-surface" aria-label="Close filters">
@@ -198,12 +197,13 @@ function ShopInner() {
               </div>
               {Filters}
               </div>
-              <div className="shrink-0 border-t border-line px-5 pt-3 safe-bottom sm:px-6">
+              <div className="shrink-0 border-t border-line px-5 py-3 sm:px-6 sm:py-4">
                 <button onClick={() => setPanel(false)} className="btn-primary w-full">
                   Show {data?.total ?? 0} pieces
                 </button>
               </div>
             </motion.div>
+            </DialogLayer>
           </>
         )}
       </AnimatePresence>

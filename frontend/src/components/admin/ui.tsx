@@ -3,7 +3,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { AlertTriangle, X } from "lucide-react";
 import { cn, STATUS_META } from "@/lib/format";
 import { useScrollLock } from "@/lib/hooks";
-import { SheetHandle, useSheetDrag } from "@/components/ui/sheet";
+import { useEffect } from "react";
+import { DialogLayer, dialogMotion, Portal } from "@/components/ui/dialog";
 
 export function StatusBadge({ status }: { status: string }) {
   const m = STATUS_META[status] ?? STATUS_META.pending_payment;
@@ -15,39 +16,46 @@ export function StatusBadge({ status }: { status: string }) {
   );
 }
 
+/** Centred dialog on every screen size (phones included). It never grows past the visible screen,
+ *  moves above the on-screen keyboard, and scrolls inside with the title pinned. */
 export function Modal({ open, onClose, title, children, wide = false }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode; wide?: boolean }) {
-  const sheet = useSheetDrag(onClose);
   useScrollLock(open);
+  useEffect(() => {
+    if (!open) return;
+    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", k);
+    return () => document.removeEventListener("keydown", k);
+  }, [open, onClose]);
   return (
+    <Portal>
+    {/* keeps the admin colour tokens after leaving the admin layout's DOM tree */}
+    <div className="admin-mono">
     <AnimatePresence>
       {open && (
         <>
           <motion.div className="fixed inset-0 z-[90] bg-ink/50 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label={title}
-            initial={{ opacity: 0, y: 30, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 30, scale: 0.98 }}
-            transition={{ type: "spring", damping: 30, stiffness: 320 }}
-            {...sheet.motionProps}
-            className={cn("fixed inset-x-0 bottom-0 z-[91] mx-auto flex max-h-[94dvh] w-full flex-col rounded-t-[2rem] sm:w-auto bg-bone shadow-2xl sm:inset-x-4 sm:bottom-auto sm:top-[4dvh] sm:max-h-[92dvh] sm:rounded-[2rem]", wide ? "max-w-4xl" : "max-w-lg")}
-          >
-            <SheetHandle {...sheet.handleProps} className="shrink-0 pt-1" />
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 sm:p-6 md:p-7" style={{ paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))" }}>
-            <div className="sticky -top-px z-10 -mx-5 mb-4 flex items-center justify-between gap-3 bg-bone/90 px-5 py-2 backdrop-blur sm:static sm:mx-0 sm:mb-5 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
-              <h2 className="min-w-0 truncate font-display text-xl font-bold">{title}</h2>
-              <button onClick={onClose} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-surface transition hover:rotate-90" aria-label="Close">
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            {children}
-            </div>
-          </motion.div>
+          <DialogLayer open={open} className="z-[91]">
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={title}
+              {...dialogMotion}
+              className={cn("flex w-full flex-col overflow-hidden rounded-[1.75rem] bg-bone shadow-2xl sm:rounded-[2rem]", wide ? "max-w-4xl" : "max-w-lg")}
+            >
+              <div className="flex shrink-0 items-center justify-between gap-3 px-5 pb-3 pt-4 sm:px-7 sm:pb-4 sm:pt-6">
+                <h2 className="min-w-0 truncate font-display text-lg font-bold sm:text-xl">{title}</h2>
+                <button onClick={onClose} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-surface transition hover:rotate-90" aria-label="Close">
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 sm:px-7 sm:pb-7">{children}</div>
+            </motion.div>
+          </DialogLayer>
         </>
       )}
     </AnimatePresence>
+    </div>
+    </Portal>
   );
 }
 

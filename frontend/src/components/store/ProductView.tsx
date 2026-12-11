@@ -5,6 +5,7 @@ import { CalendarCheck, Check, ChevronDown, ChevronRight, CircleCheck, Ruler, Sh
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { WishButton, ProductCard } from "@/components/store/ProductCard";
+import { DialogLayer, dialogMotion } from "@/components/ui/dialog";
 import { ProductVisual } from "@/components/store/ProductVisual";
 import { RecentlyViewed } from "@/components/store/RecentlyViewed";
 import { ShareSheet } from "@/components/store/ShareSheet";
@@ -352,7 +353,8 @@ export function ProductView({ slug }: { slug: string }) {
         {fitOpen && (
           <>
             <motion.div className="fixed inset-0 z-[70] bg-black/50 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setFitOpen(false)} />
-            <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 40 }} transition={{ type: "spring", damping: 30, stiffness: 280 }} className="fixed inset-x-0 bottom-0 top-6 z-[71] mx-auto max-w-6xl overflow-y-auto rounded-t-[2rem] border border-line bg-canvas p-4 md:inset-6 md:rounded-[2rem] md:p-6">
+            <DialogLayer className="z-[71]">
+            <motion.div role="dialog" aria-modal="true" aria-label="Check the fit" {...dialogMotion} className="w-full max-w-6xl overflow-y-auto overscroll-contain rounded-[1.75rem] border border-line bg-canvas p-4 shadow-pop md:rounded-[2rem] md:p-6">
               <div className="mb-4 flex items-center justify-between">
                 <div>
                   <p className="font-display text-2xl font-bold">Check the fit</p>
@@ -367,6 +369,7 @@ export function ProductView({ slug }: { slug: string }) {
                 </button>
               </div>
             </motion.div>
+            </DialogLayer>
           </>
         )}
       </AnimatePresence>

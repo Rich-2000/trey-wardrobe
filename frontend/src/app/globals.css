@@ -101,12 +101,13 @@
 
 @layer components {
   /* Page container: fluid width with side padding that grows with the screen, capped at 1760px */
-  .container { width: 100%; max-width: 1760px; margin-inline: auto; padding-inline: 1rem; }
-  @media (min-width: 640px) { .container { padding-inline: 1.25rem; } }
-  @media (min-width: 768px) { .container { padding-inline: 1.75rem; } }
-  @media (min-width: 1024px) { .container { padding-inline: 2rem; } }
-  @media (min-width: 1280px) { .container { padding-inline: 2.5rem; } }
-  @media (min-width: 1536px) { .container { padding-inline: 3rem; } }
+  /* side padding never goes under a notch or camera cut-out when the phone is turned sideways */
+  .container { --gx: 1rem; width: 100%; max-width: 1760px; margin-inline: auto; padding-left: max(var(--gx), env(safe-area-inset-left)); padding-right: max(var(--gx), env(safe-area-inset-right)); }
+  @media (min-width: 640px) { .container { --gx: 1.25rem; } }
+  @media (min-width: 768px) { .container { --gx: 1.75rem; } }
+  @media (min-width: 1024px) { .container { --gx: 2rem; } }
+  @media (min-width: 1280px) { .container { --gx: 2.5rem; } }
+  @media (min-width: 1536px) { .container { --gx: 3rem; } }
   /* lets a scrolling strip inside .container run to the screen edges */
   .bleed-x { --g: 1rem; margin-inline: calc(var(--g) * -1); padding-inline: var(--g); scroll-padding-inline: var(--g); }
   @media (min-width: 640px) { .bleed-x { --g: 1.25rem; } }
@@ -178,6 +179,23 @@
 }
 
 @layer utilities {
+  /* ---- edge-to-edge top: headers start at the very top of the screen on every phone ----
+     --safe-top is the notch / Dynamic Island / status-bar height (0 where the browser already reserves it) */
+  :root { --safe-top: env(safe-area-inset-top, 0px); --shop-bar: 3.5rem; }
+  .pt-safe { padding-top: var(--safe-top); }
+  .top-below-shop-header { top: calc(var(--safe-top) + var(--shop-bar)); }
+
+  /* ---- centred dialogs on every screen size ----
+     The layer fills the visible screen (minus notch, home bar and on-screen keyboard), and the card
+     is centred in it and never taller than it, so it can't sit at the bottom or run off-screen. */
+  .dialog-layer {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none;
+    height: 100dvh;
+    padding: max(1rem, env(safe-area-inset-top)) max(.875rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(.875rem, env(safe-area-inset-left));
+  }
+  @media (min-width: 640px) { .dialog-layer { padding: 1.5rem; } }
+  .dialog-layer > * { pointer-events: auto; max-height: 100%; }
+
   .text-balance { text-wrap: balance; }
   .no-scrollbar, .mp-strip { scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; }
   .no-scrollbar::-webkit-scrollbar, .mp-strip::-webkit-scrollbar { display: none; }

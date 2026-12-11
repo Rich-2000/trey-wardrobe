@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { api, ApiError, type OrderResponse } from "@/lib/api";
 import { cn, money } from "@/lib/format";
+import { DialogLayer, dialogMotion } from "@/components/ui/dialog";
 import { METHOD_LABEL, PAY_THEME } from "@/lib/payments";
 import type { MomoNetwork, Order, PaymentInstructions, PayMethod } from "@/lib/types";
 
@@ -132,16 +133,16 @@ export function PaymentModal({ order, payment: initial, phone, onClose }: { orde
   return (
     <AnimatePresence>
       <motion.div key="pay-backdrop" className="fixed inset-0 z-[80] bg-black/55 backdrop-blur-md" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
-      <div key="pay-dialog" className="pointer-events-none fixed inset-0 z-[81] flex items-end justify-center sm:items-center sm:p-4">
+      <DialogLayer key="pay-dialog" className="z-[81]">
         <motion.div
           role="dialog"
           aria-modal="true"
           aria-label={payment.title || "Complete your payment"}
-          initial={{ opacity: 0, y: 40, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ type: "spring", damping: 28, stiffness: 300 }}
+          initial={dialogMotion.initial}
+          animate={dialogMotion.animate}
+          transition={dialogMotion.transition}
           className={cn(
-            "theme-light pointer-events-auto relative flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-[1.75rem] bg-gradient-to-b text-fg shadow-2xl transition-[background] duration-500 sm:rounded-[1.75rem]",
+            "theme-light relative flex w-full flex-col overflow-hidden rounded-[1.75rem] bg-gradient-to-b text-fg shadow-2xl transition-[background] duration-500",
             theme.sheet,
             stage === "pay" ? "max-w-[760px]" : "max-w-md"
           )}
@@ -215,7 +216,7 @@ export function PaymentModal({ order, payment: initial, phone, onClose }: { orde
                 )}
               </div>
               {/* sticky actions */}
-              <div className="shrink-0 border-t border-black/5 bg-white/60 px-4 pb-4 pt-3 backdrop-blur sm:px-5" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}>
+              <div className="shrink-0 border-t border-black/5 bg-white/60 px-4 pb-4 pt-3 backdrop-blur sm:px-5">
                 <div className={cn("grid gap-2", !isBank && dial ? "grid-cols-2" : "grid-cols-1")}>
                   {!isBank && dial && (
                     <a href={`tel:${encodeURIComponent(dial)}`} className="btn-primary h-11">
@@ -233,7 +234,7 @@ export function PaymentModal({ order, payment: initial, phone, onClose }: { orde
           )}
 
           {stage === "switch" && (
-            <div className="space-y-3 overflow-y-auto px-4 pb-4 sm:px-5" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}>
+            <div className="space-y-3 overflow-y-auto px-4 pb-4 sm:px-5">
               {payment.available_methods.includes("momo") && (
                 <div className="rounded-2xl bg-white/75 p-3.5">
                   <p className="text-sm font-semibold">{METHOD_LABEL.momo}</p>
@@ -265,7 +266,7 @@ export function PaymentModal({ order, payment: initial, phone, onClose }: { orde
           )}
 
           {stage === "claim" && (
-            <form onSubmit={claim} className="space-y-3 overflow-y-auto px-4 pb-4 sm:px-5" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}>
+            <form onSubmit={claim} className="space-y-3 overflow-y-auto px-4 pb-4 sm:px-5">
               <p className="text-sm text-fg-muted">
                 {isBank ? "Tell us who the transfer came from so Trey can match it quickly." : "Tell us which number you paid from so Trey can match your payment quickly."}
               </p>
@@ -292,7 +293,7 @@ export function PaymentModal({ order, payment: initial, phone, onClose }: { orde
           )}
 
           {stage === "done" && (
-            <div className="space-y-3 px-5 pb-5 text-center" style={{ paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))" }}>
+            <div className="space-y-3 px-5 pb-5 text-center">
               <motion.div initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 260, damping: 14 }} className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-emerald-500 text-white shadow-lg">
                 <CheckCircle2 className="h-7 w-7" />
               </motion.div>
@@ -304,7 +305,7 @@ export function PaymentModal({ order, payment: initial, phone, onClose }: { orde
             </div>
           )}
         </motion.div>
-      </div>
+      </DialogLayer>
     </AnimatePresence>
   );
 }

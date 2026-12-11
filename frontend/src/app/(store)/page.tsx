@@ -57,7 +57,7 @@ function Hero() {
   const y = useTransform(scrollYProgress, [0, 1], [0, 60]);
   const scale = useTransform(scrollYProgress, [0, 1], [1.02, 1.1]);
   return (
-    <section ref={ref} className="container pt-2">
+    <section ref={ref} className="container pt-2 md:pt-7 lg:pt-8" /* header → hero gap, matched to the BeaconOS overview: ~20px on phones, 28–32px from tablets up */>
       <div className="relative isolate overflow-hidden rounded-[2rem] bg-deep text-white">
         <motion.div style={{ scale }} className="absolute inset-0 -z-10">
           <HeroBackdrop />

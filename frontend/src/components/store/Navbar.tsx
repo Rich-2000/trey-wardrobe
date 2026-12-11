@@ -216,9 +216,19 @@ export function Navbar() {
           />
         )}
       </AnimatePresence>
-      <header className={cn("sticky top-0 z-40 transition-transform duration-500 ease-sv", hidden ? "-translate-y-[120%]" : "translate-y-0")} onFocus={() => setHidden(false)}>
-        <div className={cn("container transition-[padding] duration-500 ease-sv", scrolled ? "pt-2" : "pt-3 md:pt-4")}>
-          <div className={cn("relative flex h-14 items-center gap-2 rounded-[1.4rem] pl-4 pr-2 transition-all duration-500 ease-sv md:h-[4.25rem] md:pl-5 md:pr-2.5 lg:rounded-[1.6rem] xl:pl-6", scrolled ? "glass glass-sheen shadow-lift" : "border border-line/70 bg-surface/75 backdrop-blur-xl")}>
+      {/* Phones: edge-to-edge bar that starts at the very top of the screen (under the notch / Dynamic
+          Island / status bar), same colour as the page and the browser bar, no border line. Once the page
+          scrolls it turns to frosted glass with a soft shadow. Tablets up: the floating liquid-glass bar. */}
+      <header
+        className={cn(
+          "pt-safe sticky top-0 z-40 transition-[transform,background-color,box-shadow] duration-500 ease-sv md:bg-transparent md:pt-0 md:shadow-none md:backdrop-blur-none",
+          hidden ? "-translate-y-[120%]" : "translate-y-0",
+          scrolled ? "bg-canvas/80 shadow-[0_10px_30px_-22px_rgb(var(--shadow)/.45)] backdrop-blur-xl backdrop-saturate-150" : "bg-canvas"
+        )}
+        onFocus={() => setHidden(false)}
+      >
+        <div className={cn("container transition-[padding] duration-500 ease-sv", scrolled ? "md:pt-2" : "md:pt-4")}>
+          <div className={cn("relative flex h-14 items-center gap-2 transition-all duration-500 ease-sv md:h-[4.25rem] md:rounded-[1.4rem] md:pl-5 md:pr-2.5 lg:rounded-[1.6rem] xl:pl-6", scrolled ? "md:glass md:glass-sheen md:shadow-lift" : "md:border md:border-line/70 md:bg-surface/75 md:backdrop-blur-xl")}>
             <Link href="/" aria-label="Trey Wardrobe home" className="shrink-0 transition-transform duration-300 hover:scale-[1.03]">
               <Logo />
             </Link>
@@ -295,7 +305,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
-            className="menu-panel absolute inset-x-0 top-[calc(100%+8px)] z-10 max-h-[calc(100dvh-6.5rem)] origin-top-right overflow-y-auto overscroll-contain p-2 lg:hidden sm:left-auto sm:w-[22rem]"
+            className="menu-panel absolute inset-x-0 top-[calc(100%+8px)] z-10 max-h-[calc(100dvh-5rem-var(--safe-top))] origin-top-right overflow-y-auto overscroll-contain p-2 lg:hidden sm:left-auto sm:w-[22rem]"
           >
             <div className="grid grid-cols-4 gap-1.5 pb-2">
               {quick.map((q) => {

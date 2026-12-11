@@ -52,6 +52,12 @@ def test_catalogue_seeded(client):
     assert "stock" not in body["items"][0]  # exact stock is private
 
 
+def test_seeded_names_keep_accents(client):
+    # the catalogue file is read as UTF-8 on every OS, so "Ombré" never arrives as "OmbrÃ©"
+    p = client.get("/api/products/ombre-brown-bob-lace-wig").json()["product"]
+    assert p["name"].startswith("Ombré") and "Ã" not in p["name"]
+
+
 def test_sale_and_cart_sync(client):
     sale = client.get("/api/products?sale=true").json()["items"]
     assert sale and all(p["compare_at_price"] for p in sale)
@@ -374,3 +380,26 @@ def test_alert_settings_parse():
     assert s.SMTP_PASSWORD == "abcdefghijklmnop"
     with pytest.raises(Exception):
         Settings(ARKESEL_SENDER_ID="TreyWardrobeGH")
+
+
+def test_garbled_text_is_repaired(client):
+    import asyncio
+    from app.core.db import db
+    from app.services.seed import fix_mojibake, repair_text_encoding
+
+    assert fix_mojibake("OmbrÃ© Brown Bob") == "Ombré Brown Bob"
+    assert fix_mojibake("GHâ‚µ1,500") == "GH₵1,500"
+    assert fix_mojibake("Crème brûlée") == "Crème brûlée"  # correct text is never touched
+
+    async def run():
+        await db().products.insert_one({"slug": "garbled-test-wig", "name": "OmbrÃ© Brown Bob Lace Wig",
+                                        "description": "Soft wig", "colors": [{"name": "Ombrâ€™ brown", "hex": "#7b4a2a"}]})
+        n = await repair_text_encoding()
+        doc = await db().products.find_one({"slug": "garbled-test-wig"})
+        await db().products.delete_one({"slug": "garbled-test-wig"})
+        return n, doc
+
+    n, doc = asyncio.new_event_loop().run_until_complete(run())
+    assert n >= 1
+    assert doc["name"] == "Ombré Brown Bob Lace Wig"
+    assert doc["colors"][0]["name"] == "Ombr’ brown"
