@@ -12,7 +12,13 @@ import { useProducts } from "@/lib/hooks";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-// Hero background: an editorial strip of the shop's own photos that slowly cross-fades.
+// Home-page photos follow Trey's own catalogue. The bundled photos below are only stand-ins,
+// shown until he has uploaded his own products, so nothing is ever empty and nothing keeps
+// showing demo items he has deleted:
+//  - hero background: his newest product photos once he has HERO_MIN_OWN or more
+//  - "Casual & effortless" card: his newest women's (or unisex) product
+//  - About photo: his newest product that isn't already on the card
+const HERO_MIN_OWN = 4;
 const HERO_COLUMNS = [
   ["/products/satin-cowl-neck-mermaid-gown.webp", "/products/body-wave-lace-frontal-wig.webp", "/products/draped-off-shoulder-mermaid-gown.webp"],
   ["/products/one-shoulder-ruched-slit-maxi.webp", "/products/tweed-print-bodycon-dress.webp", "/products/greek-key-border-kaftan-dress.webp"],
@@ -20,8 +26,37 @@ const HERO_COLUMNS = [
   ["/products/off-shoulder-ruffle-midi-dress.webp", "/products/ombre-brown-bob-lace-wig.webp", "/products/rhinestone-ruffle-sleeve-midi-dress.webp"],
 ];
 
+/** Deals photos into 4 columns, round-robin, so each column cross-fades through its own set. */
+function toColumns(photos: string[]): string[][] {
+  const cols: string[][] = [[], [], [], []];
+  photos.forEach((src, i) => cols[i % 4].push(src));
+  return cols;
+}
+
+type OwnPhoto = { src: string; alt: string; gender: string };
+
+/** Trey's own (non-demo) products with a photo, newest first. One request for the whole page. */
+function useOwnPhotos(): OwnPhoto[] {
+  const { data } = useProducts({ sort: "newest", limit: 24 });
+  const seen = new Set<string>();
+  return (data?.items ?? [])
+    .filter((p) => !p.is_fallback && p.images[0] && !seen.has(p.images[0]) && seen.add(p.images[0]))
+    .map((p) => ({ src: p.images[0], alt: p.name, gender: p.gender }));
+}
+
+function homePhotos(own: OwnPhoto[]) {
+  const card = own.find((p) => p.gender === "women" || p.gender === "unisex");
+  const about = own.find((p) => p.src !== card?.src);
+  return {
+    columns: own.length >= HERO_MIN_OWN ? toColumns(own.map((p) => p.src)) : HERO_COLUMNS,
+    card: card ?? { src: media.hero_women, alt: "Woman in a summer dress" },
+    about: about ?? { src: media.about, alt: "Woman in a strapless black maxi dress" },
+  };
+}
+
 function HeroColumn({ list, delay }: { list: string[]; delay: number }) {
-  const [i, setI] = useState(0);
+  const [n, setI] = useState(0);
+  const i = n % list.length; // the list can change when Trey's own photos arrive
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let t: ReturnType<typeof setInterval> | undefined;
@@ -39,10 +74,10 @@ function HeroColumn({ list, delay }: { list: string[]; delay: number }) {
   );
 }
 
-function HeroBackdrop() {
+function HeroBackdrop({ columns }: { columns: string[][] }) {
   return (
     <div className="grid h-full grid-cols-2 gap-[3px] bg-black md:grid-cols-4" aria-hidden>
-      {HERO_COLUMNS.map((list, i) => (
+      {columns.map((list, i) => (
         <div key={i} className={cn("h-full", i > 1 && "hidden md:block")}>
           <HeroColumn list={list} delay={i * 1500} />
         </div>
@@ -51,7 +86,7 @@ function HeroBackdrop() {
   );
 }
 
-function Hero() {
+function Hero({ columns, card }: { columns: string[][]; card: { src: string; alt: string } }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [0, 60]);
@@ -60,16 +95,13 @@ function Hero() {
     <section ref={ref} className="container pt-2 md:pt-7 lg:pt-8" /* header → hero gap, matched to the BeaconOS overview: ~20px on phones, 28–32px from tablets up */>
       <div className="relative isolate overflow-hidden rounded-[2rem] bg-deep text-white">
         <motion.div style={{ scale }} className="absolute inset-0 -z-10">
-          <HeroBackdrop />
+          <HeroBackdrop columns={columns} />
         </motion.div>
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/55 to-black/10" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
         <div className="grid min-h-[520px] items-center gap-8 px-6 py-14 md:min-h-[600px] md:grid-cols-[1.2fr_1fr] md:px-14">
           <div className="max-w-xl">
-            <motion.span initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }} className="glass-dark inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold">
-              <span className="h-1.5 w-1.5 rounded-full bg-ember" /> New season · Clothing, wigs & installs
-            </motion.span>
-            <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.08, ease }} className="mt-6 font-display text-5xl font-bold leading-[0.95] tracking-[-0.04em] text-balance sm:text-6xl md:text-7xl">
+            <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.08, ease }} className="font-display text-5xl font-bold leading-[0.95] tracking-[-0.04em] text-balance sm:text-6xl md:text-7xl">
               Redefine your everyday style
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.16, ease }} className="mt-5 max-w-md text-base text-white/80 md:text-lg">
@@ -89,7 +121,7 @@ function Hero() {
             <Link href="/shop?gender=women" className="group block w-64 rounded-[1.6rem] bg-white/90 p-3 text-ink-900 shadow-2xl backdrop-blur-xl transition hover:-translate-y-1">
               <p className="px-1 pb-2 text-center text-xs font-semibold">Casual & effortless</p>
               <div className="aspect-[4/5] overflow-hidden rounded-2xl">
-                <Photo src={media.hero_women} alt="Woman in a summer dress" className="h-full w-full transition-transform duration-[1200ms] ease-sv group-hover:scale-105" sizes="256px" />
+                <Photo key={card.src} src={card.src} alt={card.alt} className="h-full w-full transition-transform duration-[1200ms] ease-sv group-hover:scale-105" sizes="256px" />
               </div>
               <p className="mt-2.5 px-1 text-[11px] leading-snug text-black/60">Breathable fabrics and easy shapes for every day in the city.</p>
               <span className="mt-2 flex items-center justify-between px-1 text-xs font-semibold">Shop women <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:rotate-45" /></span>
@@ -131,9 +163,10 @@ function Picks() {
 }
 
 export default function Home() {
+  const photos = homePhotos(useOwnPhotos());
   return (
     <>
-      <Hero />
+      <Hero columns={photos.columns} card={photos.card} />
 
       <Picks />
 
@@ -153,7 +186,7 @@ export default function Home() {
 
       <section className="container mt-20 grid items-center gap-10 md:grid-cols-2">
         <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] md:aspect-[5/6]">
-          <Photo src={media.about} alt="Woman in a strapless black maxi dress" className="h-full w-full" sizes="(min-width:768px) 50vw, 100vw" />
+          <Photo key={photos.about.src} src={photos.about.src} alt={photos.about.alt} className="h-full w-full [&_img]:object-top" sizes="(min-width:768px) 50vw, 100vw" />
           <div className="glass absolute bottom-4 left-4 flex items-center gap-3 rounded-2xl p-3 pr-4">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-ember text-white"><Ruler className="h-5 w-5" /></span>
             <span><span className="block text-sm font-semibold">Your size, sorted</span><span className="block text-xs text-fg-muted">Recommended on every product</span></span>
