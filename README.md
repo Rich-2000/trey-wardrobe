@@ -146,7 +146,7 @@ At checkout the customer gives a **call number** (their MoMo number by default, 
 - **Order tools:** search, filter by status, export to CSV, and one-tap call or WhatsApp to the customer.
 - **Products:** create, edit, hide or delete products, delete in bulk, upload up to 8 photos per product, and set colours, sizes and stock per size.
 - **Demo items:** **Delete all demo items** removes the seeded catalogue once real stock is live.
-- **Settings:** the MoMo number and name, delivery fee, free-delivery threshold, announcement bar and pick-up address.
+- **Settings:** ways to pay (MoMo and bank), and the store details (name, announcement bar, delivery fee, free-delivery threshold, pick-up address, WhatsApp, Instagram), each card saved on its own. Only the store name is required, so the announcement can be changed on its own.
 - **Account security:** change the password, sign out every device, and view the security audit log.
 
 **Offline fallback**

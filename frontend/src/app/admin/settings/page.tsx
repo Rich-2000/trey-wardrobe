@@ -1,5 +1,5 @@
 "use client";
-import { BellRing, KeyRound, Landmark, LogOut, Mail, MessageSquare, Palette, Save, Send, Smartphone, Store, TriangleAlert, UserRound, Wallet } from "lucide-react";
+import { BellRing, KeyRound, Landmark, Lock, LogOut, Mail, MessageSquare, Palette, Pencil, Save, Send, Smartphone, Store, TriangleAlert, UserRound, Wallet, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -15,6 +15,16 @@ import type { BankAccount, MomoAccount, MomoNetwork, StoreSettings } from "@/lib
 
 const NETWORKS: MomoNetwork[] = ["MTN", "Telecel", "AirtelTigo"];
 const EMPTY_BANK: BankAccount = { enabled: false, bank_name: "", account_name: "", account_number: "", branch: "" };
+const EMPTY_BASICS = { store_name: "", announcement: "", delivery_fee: "", free_delivery_threshold: "", pickup_address: "", whatsapp: "", instagram: "" };
+type Basics = typeof EMPTY_BASICS;
+const toBasics = (st: StoreSettings): Basics => ({
+  store_name: st.store_name || "", announcement: st.announcement || "",
+  delivery_fee: st.delivery_fee == null ? "" : String(st.delivery_fee),
+  free_delivery_threshold: st.free_delivery_threshold == null ? "" : String(st.free_delivery_threshold),
+  pickup_address: st.pickup_address || "", whatsapp: st.whatsapp || "", instagram: st.instagram || "",
+});
+// a blank amount means "leave it as it is", not zero
+const amount = (v: string) => (v.trim() === "" ? undefined : Number(v.replace(/[,\s]/g, "")));
 
 function Switch({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
@@ -22,6 +32,15 @@ function Switch({ on, onChange, label }: { on: boolean; onChange: (v: boolean) =
       className={cn("relative h-6 w-11 shrink-0 rounded-full transition-colors duration-300", on ? "bg-emerald-500" : "bg-ink/15")}>
       <span className={cn("absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all duration-300 ease-sv", on ? "left-[22px]" : "left-0.5")} />
     </button>
+  );
+}
+
+/** Greyed out and read-only while locked; every input, switch and button inside is disabled. */
+function Locked({ locked, children, className }: { locked: boolean; children: React.ReactNode; className?: string }) {
+  return (
+    <fieldset disabled={locked} aria-disabled={locked} className={cn("min-w-0 transition duration-300", locked && "select-none opacity-55 grayscale", className)}>
+      {children}
+    </fieldset>
   );
 }
 
@@ -114,16 +133,27 @@ export default function SettingsPage() {
   const admin = useAdmin((s) => s.admin);
   const [s, setS] = useState<StoreSettings | null>(null);
   const [saving, setSaving] = useState(false);
+  // all settings stay locked (greyed out) until the admin clicks Edit; saving or cancelling locks them again
+  const [editing, setEditing] = useState(false);
+  const [basics, setBasics] = useState(EMPTY_BASICS);
   const [pw, setPw] = useState({ current_password: "", new_password: "", confirm: "" });
   const [audit, setAudit] = useState<Audit[]>([]);
 
   // one editable row per network, whether or not Trey has an account there yet
   const [momo, setMomo] = useState<MomoAccount[]>([]);
   const [bank, setBank] = useState<BankAccount>(EMPTY_BANK);
-  const load = (st: StoreSettings) => {
-    setS(st);
+  const resetPay = (st: StoreSettings) => {
     setMomo(NETWORKS.map((n) => st.momo_accounts?.find((a) => a.network === n) ?? { network: n, number: "", name: st.store_name || "", enabled: false }));
     setBank({ ...EMPTY_BANK, ...(st.bank ?? {}) });
+  };
+  const load = (st: StoreSettings) => {
+    setS(st);
+    setBasics(toBasics(st));
+    resetPay(st);
+  };
+  const cancelEdit = () => {
+    if (s) { setBasics(toBasics(s)); resetPay(s); }
+    setEditing(false);
   };
   const setRow = (n: MomoNetwork, patch: Partial<MomoAccount>) => setMomo((rows) => rows.map((r) => (r.network === n ? { ...r, ...patch } : r)));
 
@@ -132,23 +162,31 @@ export default function SettingsPage() {
     call<{ items: Audit[] }>("/api/admin/audit?limit=30").then((r) => setAudit(r.items)).catch(() => {});
   }, [call]);
 
+  // One save for everything. Only the store name is required and a blank amount keeps its saved
+  // value, so the announcement can be changed without filling anything else in.
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!s) return;
+    if (!s || !editing) return;
+    const store_name = basics.store_name.trim();
+    if (!store_name) return toast.error("Add the store name");
+    const delivery_fee = amount(basics.delivery_fee);
+    const free_delivery_threshold = amount(basics.free_delivery_threshold);
+    if ([delivery_fee, free_delivery_threshold].some((n) => n !== undefined && (!Number.isFinite(n) || n < 0)))
+      return toast.error("Amounts must be numbers, e.g. 30 or 1000");
     const missing = momo.find((r) => r.enabled && !r.number.trim());
     if (missing) return toast.error(`Add the ${PAY_THEME[missing.network].label} number, or switch it off`);
     if (!momo.some((r) => r.enabled) && !bank.enabled) return toast.error("Turn on at least one way for customers to pay");
     setSaving(true);
     try {
       const body = {
-        store_name: s.store_name,
-        momo_accounts: momo.filter((r) => r.number.trim()).map((r) => ({ ...r, number: r.number.trim(), name: r.name.trim() || s.store_name })),
+        store_name, announcement: basics.announcement.trim(),
+        delivery_fee, free_delivery_threshold, // left out (kept as saved) when blank
+        pickup_address: basics.pickup_address.trim(), whatsapp: basics.whatsapp.trim(), instagram: basics.instagram.trim(),
+        momo_accounts: momo.filter((r) => r.number.trim()).map((r) => ({ ...r, number: r.number.trim(), name: r.name.trim() || store_name })),
         bank,
-        whatsapp: s.whatsapp, delivery_fee: Number(s.delivery_fee) || 0, free_delivery_threshold: Number(s.free_delivery_threshold) || 0,
-        pickup_address: s.pickup_address, announcement: s.announcement, instagram: s.instagram,
       };
-      await call<StoreSettings>("/api/admin/settings", { method: "PUT", body: JSON.stringify(body) });
-      load(await call<StoreSettings>("/api/admin/settings"));
+      load(await call<StoreSettings>("/api/admin/settings", { method: "PUT", body: JSON.stringify(body) }));
+      setEditing(false);
       toast.success("Settings saved; live on the store", { action: viewAction("/") });
     } catch (e2) {
       toast.error(e2 instanceof ApiError ? e2.message : "Save failed");
@@ -183,13 +221,45 @@ export default function SettingsPage() {
   };
 
   if (!s) return <div className="skeleton h-96" />;
-  const f = (k: keyof StoreSettings) => ({ value: String(s[k] ?? ""), onChange: (e: React.ChangeEvent<HTMLInputElement>) => setS({ ...s, [k]: e.target.value }) });
+  const field = (k: keyof Basics) => ({ value: basics[k], onChange: (e: React.ChangeEvent<HTMLInputElement>) => setBasics({ ...basics, [k]: e.target.value }) });
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-3xl font-bold tracking-tight md:text-4xl">Settings</h1>
-      <form onSubmit={save} className="grid gap-4 lg:grid-cols-2">
-        <section className="admin-card space-y-4 lg:col-span-2">
+      <form onSubmit={save} className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="flex items-center gap-3 font-display text-3xl font-bold tracking-tight md:text-4xl">
+          Settings
+          {!editing && <span className="inline-flex items-center gap-1 rounded-full bg-ink/[.06] px-2.5 py-1 font-sans text-[11px] font-semibold uppercase tracking-wide text-fg-muted"><Lock className="h-3 w-3" /> Locked</span>}
+        </h1>
+        {!editing && (
+          <button type="button" onClick={() => setEditing(true)} className="btn-ember"><Pencil className="h-4 w-4" /> Edit settings</button>
+        )}
+      </div>
+      <Locked locked={!editing} className="space-y-4">
+      <section className="admin-card space-y-4">
+        <p className="flex items-center gap-2 font-semibold"><Store className="h-4 w-4 text-ember" /> Store</p>
+        <label className="block"><span className="label">Store name</span><input value={basics.store_name} onChange={(e) => setBasics({ ...basics, store_name: e.target.value })} required maxLength={60} className="field" /></label>
+        <label className="block">
+          <span className="label">Announcement bar</span>
+          <textarea value={basics.announcement} onChange={(e) => setBasics({ ...basics, announcement: e.target.value })} maxLength={160} rows={2} className="field resize-none" placeholder="e.g. ❄️ 'Tis the season to shine! Discover your perfect Christmas outfit 🎁💫" />
+          <span className="mt-1 flex justify-between text-[11px] text-fg-muted">
+            <span>Any message, offer or emoji. Leave empty to hide it.</span>
+            <span>{basics.announcement.length}/160</span>
+          </span>
+        </label>
+        <div className="grid grid-cols-2 gap-3">
+          <label className="block"><span className="label">Delivery fee (GH₵)</span><input {...field("delivery_fee")} inputMode="decimal" className="field" /></label>
+          <label className="block"><span className="label">Free delivery from</span><input {...field("free_delivery_threshold")} inputMode="decimal" className="field" /></label>
+        </div>
+        <label className="block"><span className="label">Pick-up address</span><input {...field("pickup_address")} maxLength={200} className="field" /></label>
+        <div className="grid grid-cols-2 gap-3">
+          <label className="block"><span className="label">WhatsApp</span><input {...field("whatsapp")} inputMode="tel" maxLength={16} className="field" /></label>
+          <label className="block"><span className="label">Instagram</span><input {...field("instagram")} maxLength={60} className="field" /></label>
+        </div>
+        <p className="text-[11px] text-fg-muted">Only the store name is required, so you can change just the announcement. A blank amount keeps its saved value.</p>
+      </section>
+
+      <section className="admin-card space-y-4">
           <div>
             <p className="flex items-center gap-2 font-semibold"><Wallet className="h-4 w-4 text-ember" /> Ways to pay</p>
             <p className="mt-1 text-xs text-fg-muted">Customers choose at checkout and see these details after ordering. Customers on any network can pay any of your mobile money numbers.</p>
@@ -232,24 +302,14 @@ export default function SettingsPage() {
               <p className="text-[11px] text-fg-muted">Shown to customers who choose bank transfer, with their order reference to put in the narration.</p>
             </div>
           </div>
-        </section>
-        <section className="admin-card space-y-4">
-          <p className="flex items-center gap-2 font-semibold"><Store className="h-4 w-4 text-ember" /> Store</p>
-          <label className="block"><span className="label">Store name</span><input {...f("store_name")} maxLength={60} className="field" /></label>
-          <label className="block"><span className="label">Announcement bar</span><input {...f("announcement")} maxLength={160} className="field" /></label>
-          <div className="grid grid-cols-2 gap-3">
-            <label className="block"><span className="label">Delivery fee (GH₵)</span><input {...f("delivery_fee")} inputMode="decimal" className="field" /></label>
-            <label className="block"><span className="label">Free delivery from</span><input {...f("free_delivery_threshold")} inputMode="decimal" className="field" /></label>
-          </div>
-          <label className="block"><span className="label">Pick-up address</span><input {...f("pickup_address")} maxLength={200} className="field" /></label>
-          <div className="grid grid-cols-2 gap-3">
-            <label className="block"><span className="label">WhatsApp</span><input {...f("whatsapp")} inputMode="tel" maxLength={16} className="field" /></label>
-            <label className="block"><span className="label">Instagram</span><input {...f("instagram")} maxLength={60} className="field" /></label>
-          </div>
-        </section>
-        <div className="lg:col-span-2">
+      </section>
+      </Locked>
+      {editing && (
+        <div className="flex gap-2">
           <button disabled={saving} className="btn-ember"><Save className="h-4 w-4" /> {saving ? "Saving…" : "Save settings"}</button>
+          <button type="button" disabled={saving} onClick={cancelEdit} className="btn-ghost disabled:opacity-50"><X className="h-4 w-4" /> Cancel</button>
         </div>
+      )}
       </form>
 
       <OrderAlerts />

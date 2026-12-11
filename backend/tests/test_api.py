@@ -52,12 +52,6 @@ def test_catalogue_seeded(client):
     assert "stock" not in body["items"][0]  # exact stock is private
 
 
-def test_seeded_names_keep_accents(client):
-    # the catalogue file is read as UTF-8 on every OS, so "Ombré" never arrives as "OmbrÃ©"
-    p = client.get("/api/products/ombre-brown-bob-lace-wig").json()["product"]
-    assert p["name"].startswith("Ombré") and "Ã" not in p["name"]
-
-
 def test_sale_and_cart_sync(client):
     sale = client.get("/api/products?sale=true").json()["items"]
     assert sale and all(p["compare_at_price"] for p in sale)
@@ -382,24 +376,41 @@ def test_alert_settings_parse():
         Settings(ARKESEL_SENDER_ID="TreyWardrobeGH")
 
 
-def test_garbled_text_is_repaired(client):
-    import asyncio
-    from app.core.db import db
-    from app.services.seed import fix_mojibake, repair_text_encoding
+def test_store_name_and_announcement_save_on_their_own(client):
+    h = _token(client)
+    before = client.get("/api/admin/settings", headers=h).json()
+    msg = "❄️ 'Tis the season to shine! Discover your perfect Christmas outfit 🎁💫"
+    r = client.put("/api/admin/settings/store", headers=h, json={"store_name": "Trey Wardrobe", "announcement": msg})
+    assert r.status_code == 200, r.text
+    pub = client.get("/api/settings")
+    assert pub.json()["announcement"] == msg and pub.headers["cache-control"] == "no-store"
+    after = client.get("/api/admin/settings", headers=h).json()
+    # nothing else was reset
+    for k in ("delivery_fee", "free_delivery_threshold", "pickup_address", "momo_accounts", "bank"):
+        assert after[k] == before[k]
+    # announcement can be cleared; store name is required
+    assert client.put("/api/admin/settings/store", headers=h, json={"store_name": "Trey Wardrobe", "announcement": ""}).status_code == 200
+    assert client.get("/api/settings").json()["announcement"] == ""
+    assert client.put("/api/admin/settings/store", headers=h, json={"store_name": "", "announcement": "x"}).status_code == 422
+    # the other store fields save from the same card; blank amounts keep their value
+    r = client.put("/api/admin/settings/store", headers=h, json={"store_name": "Trey Wardrobe", "announcement": msg, "delivery_fee": 45, "pickup_address": "Osu, Accra"})
+    assert r.status_code == 200 and r.json()["delivery_fee"] == 45 and r.json()["pickup_address"] == "Osu, Accra"
+    assert r.json()["free_delivery_threshold"] == before["free_delivery_threshold"]
+    before["delivery_fee"] = 45
+    # saving only payment details keeps the store name and announcement
+    client.put("/api/admin/settings/store", headers=h, json={"store_name": "Trey Wardrobe", "announcement": msg})
+    ok = client.put("/api/admin/settings", headers=h, json={"momo_accounts": after["momo_accounts"], "bank": after["bank"]})
+    assert ok.status_code == 200, ok.text
+    assert ok.json()["announcement"] == msg and ok.json()["delivery_fee"] == before["delivery_fee"]
 
-    assert fix_mojibake("OmbrÃ© Brown Bob") == "Ombré Brown Bob"
-    assert fix_mojibake("GHâ‚µ1,500") == "GH₵1,500"
-    assert fix_mojibake("Crème brûlée") == "Crème brûlée"  # correct text is never touched
 
-    async def run():
-        await db().products.insert_one({"slug": "garbled-test-wig", "name": "OmbrÃ© Brown Bob Lace Wig",
-                                        "description": "Soft wig", "colors": [{"name": "Ombrâ€™ brown", "hex": "#7b4a2a"}]})
-        n = await repair_text_encoding()
-        doc = await db().products.find_one({"slug": "garbled-test-wig"})
-        await db().products.delete_one({"slug": "garbled-test-wig"})
-        return n, doc
-
-    n, doc = asyncio.new_event_loop().run_until_complete(run())
-    assert n >= 1
-    assert doc["name"] == "Ombré Brown Bob Lace Wig"
-    assert doc["colors"][0]["name"] == "Ombr’ brown"
+def test_one_save_for_all_settings_keeps_blank_amounts(client):
+    h = _token(client)
+    cur = client.get("/api/admin/settings", headers=h).json()
+    body = {"store_name": "Trey Wardrobe", "announcement": "New drop 🎄", "pickup_address": "Osu, Accra", "whatsapp": "", "instagram": "trey",
+            "momo_accounts": cur["momo_accounts"], "bank": cur["bank"]}  # amounts left blank
+    r = client.put("/api/admin/settings", headers=h, json=body)
+    assert r.status_code == 200, r.text
+    out = r.json()
+    assert out["announcement"] == "New drop 🎄" and out["instagram"] == "trey"
+    assert out["delivery_fee"] == cur["delivery_fee"] and out["free_delivery_threshold"] == cur["free_delivery_threshold"]

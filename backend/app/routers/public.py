@@ -20,7 +20,8 @@ PUBLIC_SETTINGS = ("store_name", "momo_number", "momo_name", "momo_network", "wh
 @router.get("/api/settings")
 async def public_settings(response: Response):
     s = await db().settings.find_one({"_id": "store"}) or {}
-    response.headers["Cache-Control"] = "public, max-age=30"
+    # no browser caching, so a new announcement replaces the old one straight away
+    response.headers["Cache-Control"] = "no-store"
     out = {k: s.get(k) for k in PUBLIC_SETTINGS}
     out["payment_options"] = payments.public_options(s)
     return out

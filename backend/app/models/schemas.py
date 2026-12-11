@@ -514,6 +514,28 @@ class StoreSettings(Strict):
         return clean_text(v, 200)
 
 
+class StoreBasics(Strict):
+    """The Store card. Only the store name is required; a field left out (or a blank amount)
+    keeps its saved value, so changing the announcement never needs anything else filled in."""
+    store_name: str = Field(min_length=1, max_length=60)
+    announcement: Optional[str] = Field(default=None, max_length=160)
+    delivery_fee: Optional[float] = Field(default=None, ge=0, le=10_000)
+    free_delivery_threshold: Optional[float] = Field(default=None, ge=0, le=1_000_000)
+    pickup_address: Optional[str] = Field(default=None, max_length=200)
+    whatsapp: Optional[str] = Field(default=None, max_length=16)
+    instagram: Optional[str] = Field(default=None, max_length=60)
+
+    @field_validator("whatsapp")
+    @classmethod
+    def _wa(cls, v):
+        return normalise_gh_phone(v) if v else v
+
+    @field_validator("store_name", "announcement", "pickup_address", "instagram")
+    @classmethod
+    def _c(cls, v):
+        return clean_text(v, 200) if v is not None else v
+
+
 class TokenOut(BaseModel):
     access_token: str
     token_type: str = "bearer"

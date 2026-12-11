@@ -106,7 +106,7 @@ export async function getProduct(slug: string): Promise<{ product: Product; rela
 
 export async function getSettings(): Promise<StoreSettings> {
   try {
-    return await api<StoreSettings>("/api/settings", { timeout: 6000 });
+    return await api<StoreSettings>("/api/settings", { timeout: 6000, cache: "no-store" });
   } catch {
     return FALLBACK_SETTINGS;
   }

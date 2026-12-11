@@ -44,7 +44,8 @@ export function useStoreSettings() {
   const [s, setS] = useState<StoreSettings>(FALLBACK_SETTINGS);
   useEffect(() => {
     let alive = true;
-    const load = () => getSettings().then((v) => alive && setS(v));
+    // a failed refresh keeps the last settings from the server instead of falling back
+    const load = () => getSettings().then((v) => alive && setS((prev) => (v === FALLBACK_SETTINGS && prev !== FALLBACK_SETTINGS ? prev : v)));
     load();
     window.addEventListener(CATALOGUE_EVENT, load);
     return () => {

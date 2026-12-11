@@ -42,7 +42,8 @@ export const FALLBACK_SETTINGS: StoreSettings = {
   delivery_fee: 30,
   free_delivery_threshold: 1000,
   pickup_address: "Accra, Ghana",
-  announcement: "Free delivery in Accra on orders above GH₵1,000",
+  // never show a built-in message: the announcement only ever comes from the admin settings
+  announcement: "",
   instagram: "",
   payment_options: {
     methods: ["momo"],

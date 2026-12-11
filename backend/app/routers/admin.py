@@ -24,6 +24,7 @@ from ..models.schemas import (
     ProductUpdate,
     CallUpdate,
     StatusUpdate,
+    StoreBasics,
     StoreSettings,
     utcnow,
 )
@@ -438,10 +439,22 @@ async def get_settings():
 
 @router.put("/settings")
 async def put_settings(body: StoreSettings, admin=Depends(require_admin)):
-    await db().settings.update_one({"_id": "store"}, {"$set": body.model_dump()}, upsert=True)
+    # only the fields that were sent are saved, so a partial save never resets the rest to defaults
+    sent = body.model_fields_set | {"momo_number", "momo_name", "momo_network"}
+    data = {k: v for k, v in body.model_dump().items() if k in sent}
+    await db().settings.update_one({"_id": "store"}, {"$set": data}, upsert=True)
     await _audit(admin, "settings_update")
     await hub.publish("public", "settings.changed", {})
-    return body.model_dump()
+    return await get_settings()
+
+
+@router.put("/settings/store")
+async def put_store_basics(body: StoreBasics, admin=Depends(require_admin)):
+    """The Store card: only what was filled in is saved; nothing else is touched or required."""
+    await db().settings.update_one({"_id": "store"}, {"$set": body.model_dump(exclude_none=True)}, upsert=True)
+    await _audit(admin, "settings_update")
+    await hub.publish("public", "settings.changed", {})
+    return await get_settings()
 
 
 # ---------------- order alerts ----------------

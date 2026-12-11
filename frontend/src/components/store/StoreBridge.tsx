@@ -1,8 +1,9 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
-import { Truck, WifiOff } from "lucide-react";
+import { Megaphone, WifiOff } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { FALLBACK_SETTINGS } from "@/lib/fallback";
 import { CATALOGUE_EVENT, useStoreSettings } from "@/lib/hooks";
 import { useRealtime } from "@/lib/realtime";
 
@@ -15,20 +16,21 @@ export function StoreBridge() {
       window.dispatchEvent(new Event(CATALOGUE_EVENT));
     }
   });
+  // only the announcement saved in admin settings, never the built-in placeholder
+  const msg = settings === FALLBACK_SETTINGS ? "" : (settings.announcement || "").trim();
   // Announcement pops up as a toast shortly after load, then again every minute.
   useEffect(() => {
-    const msg = settings.announcement;
-    if (!msg) return;
+    if (!msg) { toast.dismiss("announcement"); return; }
     const show = () => {
       if (document.visibilityState === "hidden") return;
       // never cover an open modal, sheet or drawer (search, bag, quick view, payment…)
       if (document.querySelector('[role="dialog"][aria-modal="true"], #mobile-menu')) return;
-      toast(msg, { id: "announcement", duration: 6000, icon: <Truck className="h-4 w-4" /> });
+      toast(msg, { id: "announcement", duration: 6000, icon: <Megaphone className="h-4 w-4" /> });
     };
     const first = setTimeout(show, 1200);
     const every = setInterval(show, 60_000);
     return () => { clearTimeout(first); clearInterval(every); toast.dismiss("announcement"); };
-  }, [settings.announcement]);
+  }, [msg]);
   useEffect(() => {
     const up = () => setOnline(navigator.onLine);
     up();
